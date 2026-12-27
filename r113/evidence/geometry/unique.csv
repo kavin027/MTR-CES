@@ -1,0 +1,13 @@
+﻿panel,budget,subset,n,same,different,within_1e10,eligible_miss,optimal_flat
+MICCS,cap10,many,61160,57312,3848,0,3848,60664
+MICCS,cap10,one,88437,88107,330,0,330,74351
+MICCS,cap10,outside,3,3,0,0,0,3
+MICCS,full,many,69203,63631,5572,0,5572,68180
+MICCS,full,one,80396,79711,685,0,685,65090
+MICCS,full,outside,1,1,0,0,0,1
+Six,cap10,many,122419,110906,11513,0,11513,120336
+Six,cap10,one,204545,202473,2072,0,2072,160079
+Six,cap10,outside,2175,2175,0,0,0,2010
+Six,full,many,146397,130657,15740,0,15740,142659
+Six,full,one,181921,178352,3569,0,3569,132168
+Six,full,outside,821,821,0,0,0,661

@@ -1,0 +1,7 @@
+setting,group,n,psi,independent,separates,IT_clears,IT_agrees,changed,fix,loss,both_wrong_changed
+full,keep,3450,3378,2615,765,67,343,422,195,121,106
+full,omit,803,630,499,138,22,63,75,49,11,15
+full,all,4253,4008,3114,903,89,406,497,244,132,121
+cap10,keep,5358,5203,4398,805,77,246,559,198,142,219
+cap10,omit,389,314,253,64,10,23,41,26,8,7
+cap10,all,5747,5517,4651,869,87,269,600,224,150,226

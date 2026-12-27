@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,needspace,hyperref}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\clip}{\operatorname{clip}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\begin{document}
+\title{Additional geometric controls for MTR-CES}
+\author{}\date{}\maketitle
+This note documents controls that restrict access to candidate geometry. All equation numbers refer to this note. The classifier uses endpoint distances and no probing policy.
+Let $q$ and all examples have unit norm. With nearest example $a$, select the best segment $[a,b]$ and let $y$ be the projection on it. Write $P(x,v)$ for projection of $q$ on $[x,v]$, $J(v\mid x)$ for its squared residual, and $t(x,v)$ for the weight of $v$. Let $D_a=\|q-a\|^2$, $D_{ab}=\|q-y\|^2$ and $D_c^{\mathrm C}$ denote the cost of the best completion of $a,b$. CES chooses $v$ minimizing $J(v\mid y)$, then refits the triple to obtain $\widehat D_c$. Its improvement over the sequential fit is $e_c$. For the winning label to be preserved, each competing cost must stay above it, with ties in fixed order.
+\section{Candidate geometry}
+\subsection{A sharp angle bound on the loss from the third choice}
+\label{sec:angle}
+Fix any pair $a,b$ and $y=P(a,b)$. The pair need not come from CES. For each unused example $v$, selection searches $[y,v]$, whereas refitting searches $T_v=\conv\{a,b,v\}$. The two gains over $D_{ab}$ are
+\begin{equation}
+ \delta_v=D_{ab}-J(v\mid y),\qquad
+ \Delta_v=D_{ab}-\dist^2(q,T_v).
+ \label{eq:gains}
+\end{equation}
+CES selects $v_R$ maximizing $\delta_v$. Exhaustive completion selects $v_*$ maximizing $\Delta_v$ in the same pool. Joint fitting recovers $e_c=\Delta_{v_R}-\delta_{v_R}$. The remaining loss is $\epsilon_c=\Delta_{v_*}-\Delta_{v_R}$.
+
+Set $r_y=q-y$, $d_v=v-y$, $h_v=\langle r_y,d_v\rangle$, $L_v=\|d_v\|^2$ and $\kappa_v=\sin^2\theta_v$, where $\theta_v$ is the angle between $d_v$ and $b-a$. Set $\kappa_v=0$ if either vector vanishes.
+
+\begin{theorem}[Sharp bound for a fixed first pair]\label{prop:angle}
+For any finite nonempty candidate pool and any maximizing indices,
+\begin{align}
+ \kappa_v\Delta_v &\le \delta_v\le\Delta_v \qquad\text{for every }v, \label{eq:sandwich}\\
+ 0\le\epsilon_c=\Delta_{v_*}-\Delta_{v_R}
+ &\le (1-\kappa_{v_*})\Delta_{v_*} .\label{eq:regret}
+\end{align}
+For each $\kappa_{v_*}\in(0,1)$, unit vectors with $\Delta_{v_*}>0$ and a segment tie can attain the upper bound in Eq.~\eqref{eq:regret}. Unique choices can approach it arbitrarily closely.
+\end{theorem}
+
+\noindent\textit{Proof.}
+Write $w\in T_v$ as $(1-s)\xi+sv$ with $\xi\in[a,b]$ and $s\in[0,1]$. Projection gives $\langle r_y,\xi-y\rangle\le0$, even at an endpoint. The component of $w-y$ perpendicular to $b-a$ comes from $sd_v$, so $\|w-y\|^2\ge s^2\kappa_v L_v$. For $a=b$ this inequality is trivial and $\delta_v=\Delta_v$. Thus
+\begin{equation}
+ D_{ab}-\|q-w\|^2
+ =2\langle r_y,w-y\rangle-\|w-y\|^2
+ \le 2sh_v-s^2\kappa_v L_v .
+ \label{eq:perp}
+\end{equation}
+The feasible step $\kappa_v s$ along $d_v$ gains $2\kappa_v s h_v-(\kappa_v s)^2L_v$, exactly $\kappa_v$ times the right-hand side. Taking $w$ optimal and using $[y,v]\subseteq T_v$ proves Eq.~\eqref{eq:sandwich}. Hence
+\begin{equation}
+ \Delta_{v_R}\ \ge\ \delta_{v_R}\ \ge\ \delta_{v_*}
+ \ge\ \kappa_{v_*}\Delta_{v_*}.
+ \label{eq:choosebound}
+\end{equation}
+Subtracting from $\Delta_{v_*}$ gives Eq.~\eqref{eq:regret}.
+
+\paragraph{Sharpness on the unit sphere}
+Fix $0<k\le\rho<1$, $x=1/2$, $d=\sqrt{1-x^2}$, $V=(k+\sqrt{(1-k)(4-k)})/2$ and $S=\sqrt{1-V^2}$. Then $x<V<1$ and $S^2/((V-x)^2+S^2)=k$. Take
+\begin{equation}
+ \begin{aligned}
+ a&=-b=(1,0,0,0), & v&=(V,S,0,0),\\
+ w&=(x,d\sqrt\rho,d\sqrt{1-\rho},0), & q&=(x,\tau,0,\sqrt{d^2-\tau^2}) .
+ \end{aligned}
+ \label{eq:sharpness}
+\end{equation}
+At $\tau=0$, $a$ is uniquely nearest. Moving toward $b$ gains $1/4$, versus $(1-z_1)/8\le1/16$ for $z\in\{v,w\}$ with first coordinate $z_1$. Both choices persist for sufficiently small $\tau>0$, with $y=xa$. The plane projection $(x,\tau,0,0)$ is then inside $T_v$ since $y$ is interior to $[a,b]$ and $S>0$. Thus $\Delta_v=\tau^2$ and $\delta_v=k\tau^2$. The other plane projection lies at step $\tau\sqrt\rho/d$ on $[y,w]$ since $w-y\perp b-a$, giving $\Delta_w=\delta_w=\rho\tau^2$. Hence $v_*=v$. At $\rho=k$, ordering $w$ first attains equality. As $\rho\downarrow k$ from above, the unique choice $w$ has $\Delta_w/\Delta_v=\rho\to k$. \hfill$\square$
+
+\paragraph{Which angle controls the loss}
+For $\Delta_{v_*}>0$, CES retains at least $\sin^2\theta_{v_*}$ of the best gain. If the \emph{optimal} direction is perpendicular to the edge, CES loses nothing. If only the \emph{selected} direction is perpendicular, retention can approach zero ($\rho=2k\downarrow0$ in Eq.~\eqref{eq:sharpness}). Among tied optima the largest $\kappa$ gives the strongest bound. For $\Delta_{v_*}=0$ the loss is zero and the ratio undefined.
+\paragraph{When the candidate bound is exact}
+Suppose $a$ is nearest, $D_{ab}<D_a$ and $h_v>0$. For the projection $\mathbf{p}$ onto the plane of $T_v$,
+\begin{equation}
+ \Delta_v=\|\mathbf{p}-y\|^2-\dist^2(\mathbf{p},T_v),\qquad
+ \delta_v-\kappa_v\Delta_v=\kappa_v\dist^2(\mathbf{p},T_v).
+ \label{eq:slack}
+\end{equation}
+Indeed, with $e=b-a$ and $y=a+te$ we have $0<t\le1/2$ and $r_y\perp e$. Write $n_v=d_v-\langle d_v,e\rangle e/\|e\|^2$. Then $\langle r_y,n_v\rangle=h_v>0$ implies $m_v=\|n_v\|^2=\kappa_v L_v>0$. The segment gains $h_v^2/L_v$ by the nearest-anchor inequality $2h_v\le L_v$. The plane projection $\mathbf{p}=y+(h_v/m_v)n_v$ gains $h_v^2/m_v$. Restricting it to $T_v$ costs $\dist^2(\mathbf{p},T_v)$ by orthogonality, proving Eq.~\eqref{eq:slack}. Thus $\delta_v=\kappa_v\Delta_v$ exactly when $\mathbf{p}\in T_v$ under these hypotheses.
+
+\paragraph{From a triangle to a fourth example}
+Let $r_3$ be the projection onto the selected triangle, $V$ the span of its edge directions and $w$ a fixed unused example. Put $d=w-r_3$ and $\kappa_4=\|\Pi_{V^\perp}d\|^2/\|d\|^2$ (zero for $d=0$). Let $D_3=\|q-r_3\|^2$ and $D_4$ be the squared distance to the enlarged hull.
+\begin{corollary}[Fitting only the fourth share]\label{cor:four}
+For these four examples, including degenerate configurations,
+\begin{equation}
+ \kappa_4(D_3-D_4)\ \le\ D_3-J(w\mid r_3)\ \le\ D_3-D_4 .
+ \label{eq:fourangle}
+\end{equation}
+\end{corollary}
+\noindent\textit{Proof.}
+Any enlarged fit is $(1-s)x+sw$ with $x$ in the triangle and $s\in[0,1]$. Since $\langle q-r_3,x-r_3\rangle\le0$ and the normal displacement is $s\Pi_{V^\perp}d$, its gain is at most $2sh-s^2\kappa_4\|d\|^2$ for $h=\langle q-r_3,d\rangle$. Step $\kappa_4s$ on $[r_3,w]$ gains $\kappa_4$ times this bound. Containment gives the upper inequality. \hfill$\square$
+
+The lower bound is attained if $D_4<D_3$ and both affine projections are feasible, including for lower-dimensional hulls. Then $q-r_3\perp V$ and the new normal direction $\Pi_{V^\perp}d$ is nonzero, giving hull gain $h^2/\|\Pi_{V^\perp}d\|^2$. The enlarged affine projection puts weight $0<h/\|\Pi_{V^\perp}d\|^2\le1$ on $w$ by feasibility. Thus $0<h/\|d\|^2\le1$ and the segment gains $h^2/\|d\|^2$. This comparison does not optimize over $w$.
+
+\subsection{When exhaustive completion preserves the predicted intent}
+\label{par:scanbound}
+
+For each intent, C fixes the CES pair and searches all remaining third examples. Its cost reduction is $\epsilon_c=\widehat D_c-D_c^{\mathrm C}$. The label is preserved if no rival can close its gap even when the winner gains nothing.
+
+The optimal angle in Theorem~\ref{prop:angle} is unknown during selection. To bound each rival's gain, put $m_v=\kappa_v L_v$ and maximize Eq.~\eqref{eq:perp} over $s\in[0,1]$. Since $\Delta_v\le D_{ab}$,
+\begin{equation}\label{eq:upper}
+ \Delta_v\le U_v=\min\{D_{ab},M_v\},\qquad
+ M_v=\begin{cases}
+ 0 & h_v\le0,\\
+ h_v^2/m_v & 0<h_v<m_v,\\
+ 2h_v-m_v & h_v>0,\ h_v\ge m_v .
+ \end{cases}
+\end{equation}
+For $m_v=0$ only the first and last cases apply. Cached distances give $2h_v=D_{ab}+L_v-\|q-v\|^2$ and, for $a\ne b$, $m_v=L_v-\langle v-y,b-a\rangle^2/\|b-a\|^2$. Keeping the two largest $U_v$ at distinct indices suffices to exclude the chosen index after refitting.
+
+\begin{proposition}[A sufficient margin for agreement with C]\label{prop:decision}
+Let $w_{\rm RT}$ be the MTR-CES winner. For each class with selected indices $i,j,k$ in the main article (Algorithm~1),
+\begin{equation}\label{eq:scan}
+ W_c=\max\bigl(\{0\}\cup\{U_{x_\ell}-\Delta_{v_R}:\ell\in I_c\setminus\{i,j,k\}\}\bigr),\qquad
+ 0\le\epsilon_c\le W_c .
+\end{equation}
+If $n_c\le3$, set $W_c=\epsilon_c=0$. If $\widehat D_c-\widehat D_{w_{\rm RT}}>W_c$ for every $c\ne w_{\rm RT}$, then C also selects $w_{\rm RT}$.
+\end{proposition}
+\noindent\textit{Proof.}
+Only an unselected index can improve the fit, giving Eq.~\eqref{eq:scan} by Eq.~\eqref{eq:upper}. Each rival then satisfies $\widehat D_c-\epsilon_c\ge\widehat D_c-W_c>\widehat D_{w_{\rm RT}}\ge\widehat D_{w_{\rm RT}}-\epsilon_{w_{\rm RT}}$. \hfill$\square$
+
+Failure is inconclusive. Success guarantees agreement with C, but neither accuracy against the reference label nor agreement with A or Exact. Both the check and C take one linear scan with cached distances. Running C after an inconclusive check adds a scan.
+\begin{corollary}[Direct completion]\label{cor:direct}
+Assume $a$ is nearest and $b$ minimizes $J(b\mid a)$ over the same pool. If $D_{ab}=D_a$ or $h_v\le0$, then $\Delta_v=0$. Otherwise write $e=b-a$, $y=a+te$, $\alpha_v=\langle d_v,e\rangle/\|e\|^2$ and $K_v=(1-t)m_v-h_v(1-t-\alpha_v)$. Then
+\begin{equation}\label{eq:direct}
+ \Delta_v=\begin{cases}
+ h_v^2/m_v,& K_v\ge0,\\
+ D_{ab}-J(v\mid b),& K_v<0 .
+ \end{cases}
+\end{equation}
+\end{corollary}
+\noindent\textit{Proof.}
+If $D_{ab}=D_a$, all displacements from $a$ to records, hence to convex mixtures, have nonpositive inner product with $q-a$. For $h_v\le0$ use Eq.~\eqref{eq:perp}. In the remaining case $m_v>0$ and $\mathbf{p}=y+(h_v/m_v)(d_v-\alpha_v e)$ has weights $h_v/m_v$ on $v$ and $K_v/m_v$ on $a$. If $K_v\ge0$, the weights on $a,v$ stay nonnegative along $[y,\mathbf{p}]$. The weight on $b$ starts positive. If it reached zero, the crossing on $[a,v]$ would be closer to $q$ than $y$ by orthogonality, contradicting first-scan optimality. Thus $\mathbf{p}\in T_v$. For $K_v<0$ the optimum lies on an edge. Since $[y,v]$ improves on $D_{ab}$ and $J(v\mid a)\ge D_{ab}$, only $[b,v]$ can attain it. \hfill$\square$
+
+\begin{corollary}[No edge improves the first pair]\label{cor:noedge}
+Under the assumptions of Corollary~\ref{cor:direct}, suppose also that $J(v\mid b)\ge D_{ab}$ for every unused $v$. Then $W_c=\epsilon_c$. For $h_v\le0$ we have $\Delta_v=\delta_v=U_v=0$. For $h_v>0$,
+$\Delta_v=U_v=h_v^2/m_v$ and $\delta_v=h_v^2/L_v=\kappa_v\Delta_v$.
+\end{corollary}
+\noindent\textit{Proof.}
+For $h_v\le0$ apply Eqs.~\eqref{eq:perp} and~\eqref{eq:upper}. Otherwise a short step on $[y,v]$ improves the fit. All three edges score at least $D_{ab}$, forcing a nondegenerate triangle with interior optimum. Also $D_{ab}<D_a$ by Corollary~\ref{cor:direct}. Thus Eq.~\eqref{eq:slack} applies with $m_v>0$ and zero slack. The interior weight $h_v/m_v\in(0,1)$ gives equality in Eq.~\eqref{eq:upper}. Substitution in Eq.~\eqref{eq:scan} yields $W_c=\epsilon_c$. \hfill$\square$
+
+The candidate equality holds pointwise. The guarantee for $W_c$ uses the entire pool. If all rivals satisfy Corollary~\ref{cor:noedge}, then $W_c=\epsilon_c\le(1-\kappa_{v_*})\Delta_{v_*}$ for each rival. In exact arithmetic, exceeding the angle penalty therefore suffices for the scan test.
+
+In floating point we pad $M_v$ by $10^{-10}$ before capping, set $U_v=D_{ab}$ on guarded cases and require a gap above $W_c+10^{-10}$. Direct completion checks degeneracy before division and falls back to coordinate evaluation or full projection on uncertain cases. These empirical guards can break the exact implication.
+\Needspace{4\baselineskip}
+\subsection{What the selection scores reveal about the best triangle}\label{sec:limit}
+The preceding certificate uses distances to the endpoints. To see what is lost when we keep only selection scores, consider a common CES edge on which no candidate improves the boundary cost (Corollary~\ref{cor:noedge}). Frank--Wolfe ($F$) and CES ($R$) start at the same $y$ and choose improving candidates. CES maximizes the sequential gain, so $\delta_{v_R}/\delta_{v_F}\ge1$. Substituting $\Delta_v=\delta_v/\kappa_v$ gives
+\begin{equation}\label{eq:reverse}
+ \frac{\Delta_{v_R}}{\Delta_{v_F}}=
+ \frac{\delta_{v_R}}{\delta_{v_F}}\frac{\kappa_{v_F}}{\kappa_{v_R}} .
+\end{equation}
+The second factor can reverse the ordering. Either rule can retain arbitrarily little of the other's additional gain, even on unit vectors (\ref{app:checks}, Eq.~\eqref{eq:ap-reversal}).
+
+\paragraph{A restricted comparison}
+We now restrict which quantities a selection rule may use. Fix a valid CES prefix $(q,a,b,y)$ and $m$ remaining improving candidates in dimension at least five. A rule sees their indices, a supplied lower bound $0<k<1$ on all $\kappa_i$ and the following three quantities per candidate. These are $h_i,L_i$ from the segment scan and the best edge cost $B_i=\min\{D_{ab},J(v_i\mid b)\}$ since $J(v_i\mid a)\ge D_{ab}$. This extra score requires an edge evaluation or its equivalent. Candidate coordinates, individual endpoint distances and earlier scans are hidden. Requests and examples are unit vectors.
+
+A probe evaluates one triangle and reveals $\Delta_i$. A rule probes between one and $p$ distinct indices, possibly adaptively, and returns the best gain observed. We compare it with $\Delta_*=\max_i\Delta_i>0$. Candidates with zero segment gain also have zero joint gain by Eq.~\eqref{eq:perp}. If none improves the fit, the first edge suffices.
+\begin{theorem}[Sharp limits given $h_i,L_i,B_i$]\label{thm:limit}
+Fix $m,p,k$ and allow the prefix to vary across instances. For $1\le p<m$, the largest worst-case fraction of $\Delta_*$ that a deterministic rule can retain is $k$. For a randomized rule it is $t_p=k+(1-k)p/m$ in expectation on inputs fixed before randomization. Both bounds are sharp even if every $B_i=D_{ab}$. With $p=m$ both recover the optimum.
+\end{theorem}
+
+\noindent
+The proof in \ref{app:proof} constructs candidates with identical summaries but different optimal gains. It also gives a sufficient margin for agreement with C and shows how a missed candidate can change the winning intent below that margin.
+
+\paragraph{Why the information restriction matters}
+Our cache retains more information than Theorem~\ref{thm:limit} allows. For a strictly improving first step, let $e=b-a$ and $t=t(a,b)>0$. Knowing $A_v=\|v-a\|^2$ recovers the missing angle information by expanding $\|d_v+te\|^2$,
+\begin{equation}\label{eq:extra}
+ \alpha_v=\frac{A_v-L_v-t^2\|e\|^2}{2t\|e\|^2},\qquad m_v=L_v-\alpha_v^2\|e\|^2 .
+\end{equation}
+Replacing $B_v$ by the other squared length $Z_v=\|v-b\|^2$ also recovers the exact gain (Eq.~\eqref{eq:ap-recover} and Corollary~\ref{cor:direct}). Theorem~\ref{thm:limit} therefore concerns compressed information alone and imposes no lower bound on runtime, storage or classification error.
+
+\paragraph{Bounds from compressed scores}
+With only $h_v,L_v,B_v$ and a strictly improving first step, we can bound $\Delta_v$ by an interval $[\ell_v,u_v]$ without knowing $k$. For $h_v\le0$ the interval is $\{0\}$. When $B_v<D_{ab}$ it is the singleton given by the edge recovery formula in Eq.~\eqref{eq:ap-recover}. In the remaining case ($h_v>0$, $B_v=D_{ab}$) we have
+\begin{equation}\label{eq:pool}
+ \ell_v=\delta_v\le\Delta_v\le
+ u_v=\min\{h_v,D_{ab}-D_a^2/4\}.
+\end{equation}
+Indeed, the improving segment forces an interior optimum because no edge improves. Its weight on $v$ is $h_v/m_v\in(0,1)$, hence $\Delta_v=h_v^2/m_v<h_v$. Also, for any feasible mixture $w$, nearest-anchor selection gives $q^\top w\le q^\top a$. Since $\|q\|=1$, we have $\|q-w\|\ge1-q^\top w\ge D_a/2$. Squaring gives the second upper bound. The segment supplies the lower bound. Thus a candidate with $u_v<\max_j\ell_j$ cannot maximize joint gain. If one candidate survives, a single probe suffices. This instance-specific condition is compatible with Theorem~\ref{thm:limit}, which includes pools in which every interval overlaps.
+
+\begin{proposition}[Using both side constraints]\label{prop:sharp}
+Assume a strict CES first step, $h_v>0$ and $B_v=D_{ab}$. Set $A=\|a-y\|$, $C_0=\|b-y\|$ and $\rho=\sqrt{L_v-2h_v}$. Then
+\begin{equation}\label{eq:sharp}
+ \Delta_v\ \le\ \frac{h_v}{2+(2\rho-h_v/C_0)/C_0}\ <\ \frac{h_v}{2}.
+\end{equation}
+\end{proposition}
+\noindent\textit{Proof.}
+Write $x=\langle v-y,e/\|e\|\rangle$ and $h=h_v$. The nearest anchor and $0<t\le1/2$ give $\rho^2=\|q-v\|^2-D_{ab}\ge D_a-D_{ab}=A^2$ and $0<A\le C_0$. By orthogonality the cost at $(1-s)a+sv$ minus $D_{ab}$ equals
+\begin{equation}\label{eq:side}
+ [A(1-s)-\rho s]^2+2s(1-s)(A\rho-h-Ax).
+\end{equation}
+It is nonnegative for every $s\in[0,1]$ exactly when $A\rho-h-Ax\ge0$, as the square vanishes at $s=A/(A+\rho)$. On the other side replace $(A,x)$ by $(C_0,-x)$. Together these constraints imply
+$h/C_0-\rho\le x\le \rho-h/A$. The interval is nonempty, so $2\rho\ge h/A+h/C_0\ge 2h/C_0$. Since $\rho-h/A\le\rho-h/C_0$, the two bounds imply $|x|\le\rho-h/C_0<\rho$.
+Hence $m_v=L_v-x^2\ge 2h+(h/C_0)(2\rho-h/C_0)>2h$. Substitution in $\Delta_v=h^2/m_v$ proves the claim. \hfill$\square$
+
+The factor $1/2$ cannot be improved uniformly, as shown by a family of unit vectors in three dimensions (Eq.~\eqref{eq:ap-half}). The spherical cap $D_{ab}-D_a^2/4$ in Eq.~\eqref{eq:pool} is shared by all candidates and bounds all their lower endpoints. It cannot by itself yield a strict exclusion. Equation~\eqref{eq:sharp} varies with the candidate. Intersect it with Eq.~\eqref{eq:pool} on this branch only. After evaluating $v_R$, the remaining possible improvement is at most $\max(\{0\}\cup\{u_v-\Delta_{v_R}:v\ne v_R\})$. Using this quantity for each rival in Proposition~\ref{prop:decision} tests agreement with C. The test uses the best edge cost of each candidate and never needs the hidden angle.
+
+\paragraph{Implications for classification}
+Every maximizer of the original lower bound survives screening. If just one candidate survives, it maximizes the joint gain. If its best edge cost also equals $D_{ab}$, its lower bound equals its sequential gain. All other sequential gains lie below that value, so CES selects this same candidate.
+
+These conclusions concern agreement with the best completion of a fixed pair. Even a perfect completion can reduce the distance to a rival more than to the reference intent. The comparison of rival and reference gains in the article distinguishes this classification effect from the geometric loss bounded above.
+
+\appendix
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:limit} and consequences for classification}{Appendix A. Proof of Theorem \ref{thm:limit} and consequences for classification}}\label{app:proof}
+
+\paragraph{Achievable fractions}
+By Eq.~\eqref{eq:sandwich}, probing a maximizer of $\delta_j$ retains at least $k\Delta_*$. For $p<m$, set $\xi=(1-k)p/m$ so that $t_p=k+\xi$. Draw a set $S$ of $p$ distinct indices with
+\begin{equation}\label{eq:ap-law}
+ \Pr(S)=\frac{\prod_{j\in S}w_j}{\sum_{|T|=p}\prod_{j\in T}w_j},
+ \qquad w_j=\delta_j^{k/\xi}.
+\end{equation}
+Fix an optimal index $i$ and put $x_j=\delta_j/\delta_i$. If $i\in S$, the retained fraction $R_S=\max_{j\in S}\Delta_j/\Delta_*$ is one. Otherwise $R_S\ge p^{-1}\sum_{j\in S}kx_j$ since $\delta_i\ge k\Delta_*$. Exchanging $j\in S$ for $i\notin S$ multiplies the probability by $x_j^{-k/\xi}$. Each set containing $i$ has $m-p$ preimages. Thus
+\begin{equation}\label{eq:ap-exchange}
+\begin{aligned}
+\sum_{S\not\ni i}\Pr(S)\sum_{j\in S}x_j^{-k/\xi}&=(m-p)\Pr(i\in S),\\
+\mathbb E R_S-t_p&\ge
+\sum_{S\not\ni i}\frac{\Pr(S)}p\sum_{j\in S}
+  \bigl(\xi x_j^{-k/\xi}+kx_j-t_p\bigr)\ge0 .
+\end{aligned}
+\end{equation}
+The second line uses $\xi(m-p)/p=1-t_p$. Each summand in parentheses is convex on $(0,\infty)$ with minimum zero at one. For $p=m$ the optimum is observed.
+
+\paragraph{Indistinguishable candidates}
+For sufficiently small $h>0$, let $x=2/5$, $c=3/5$, $d=\sqrt{12}/5$, $L=x^2+4h$ and $z=\sqrt{(1-g)L}$ for $g\in[k,1]$. In five dimensions take
+\begin{equation}\label{eq:ap-family}
+\begin{aligned}
+ a&=(2x,c,0,0,0),\quad b=(-2x,c,0,0,0),\quad q=(x,c,d,0,0),\quad y=(x,c,0,0,0),\\
+ v_g&=(x+z,\ c+[x(x-z)-2h]/c,\ h/d,\ \eta_1,\ \eta_2).
+\end{aligned}
+\end{equation}
+Choose $(\eta_1,\eta_2)$ to make $v_g$ unit. At $h=0$ the available squared norm is $4(1-r)(5+13r)/225>0$ for $r=\sqrt{1-g}$. For any finite list of factors, sufficiently small $h>0$ therefore permits distinct completions. Substitution gives $q^\top v_g=q^\top a-h$, $L_{v_g}=L$, $h_{v_g}=h$ and $m_{v_g}=gL$. Thus $a$ is uniquely nearest. At $h=0$, $y=P(a,b)$ is the plane projection and lies strictly off both other edges. By continuity $b$ remains the unique CES partner and $B_{v_g}=D_{ab}$ for small $h>0$.
+
+With $s=h/(gL)$ and first coordinate vector $e_1$, the plane projection is $(1-s)(y-sz e_1/(1-s))+s v_g$. The point in parentheses lies inside $[a,b]$ for small $h$. Hence
+\begin{equation}\label{eq:ap-hidden}
+ (h_{v_g},L_{v_g},B_{v_g})=(h,L,D_{ab}),\qquad
+ \delta_{v_g}=h^2/L,\qquad \Delta_{v_g}=h^2/(gL).
+\end{equation}
+If all factors equal one, inclusion probabilities sum to at most $p$. Assign $g=k$ only to a least-probed index before randomization. Until that index is probed, every response stays the same. The hit probability is at most $p/m$ and a miss retains exactly $k$. A deterministic rule misses some placement whenever $p<m$. This proves both upper bounds, including for adaptive probes. \hfill$\square$
+
+\paragraph{Decision threshold}\label{app:gap}
+For the winning intent under C, let $M$ be its gap to the runner-up and $\Delta_*$ its best gain. If $M>(1-k)\Delta_*$, one CES probe preserves the label. Its cost rises by at most $(1-k)\Delta_*$ and rivals cannot improve on C. Conversely, for $0<\gamma=M/\Delta_*<1-k$, construct a rival using Eq.~\eqref{eq:ap-family} with $g=k/(1-\gamma)$ at every index. Each rival probe gains $(1-\gamma)\Delta_*$, so only a hit wins. Consider rules ranking intents by their best probed costs under Theorem~\ref{thm:limit}. With at most $m$ improving candidates per intent and $p<m$ probes per intent, no deterministic rule guarantees agreement and no randomized rule guarantees agreement above $p/m$. Uniform sampling without replacement attains the latter guarantee by hitting a winning optimum with probability at least $p/m$. At $M=(1-k)\Delta_*$, ties can matter. The embedding $u\mapsto(\sqrt{1-\lambda^2},\lambda u)$, $0<\lambda<1$, scales all squared distances by $\lambda^2$ and preserves the construction even at high pairwise cosines.
+
+\paragraph{Recovery from an improving edge}\label{app:recover}
+Under Corollary~\ref{cor:direct}, if $B_v<D_{ab}$ only $[b,v]$ can attain $B_v$. Both endpoints have higher cost, so the projection is interior. Its distances to the endpoints add. With $D_j=\|q-j\|^2$, $D_v=D_{ab}+L_v-2h_v$, $e=b-a$ and $0<t\le1/2$,
+\begin{equation}\label{eq:ap-recover}
+ Z_v=\|v-b\|^2=(\sqrt{D_b-B_v}+\sqrt{D_v-B_v})^2,\qquad
+ \alpha_v=\frac{L_v+(1-t)^2\|e\|^2-Z_v}{2(1-t)\|e\|^2}.
+\end{equation}
+The second identity expands $v-b=d_v-(1-t)e$. It gives $m_v=L_v-\alpha_v^2\|e\|^2$ for Eq.~\eqref{eq:direct}. Conversely, given $Z_v>0$ instead of $B_v$, set $s=\clip_{[0,1]}((D_b+Z_v-D_v)/(2Z_v))$. Then $J(v\mid b)=D_b-s(D_b+Z_v-D_v)+s^2 Z_v$. For $Z_v=0$ use $D_b$. Even with $B_v=D_{ab}$, some prefixes reveal both side lengths. If $b=-a$ and $y=xa$, $0<x<1$, then $a^\top v=(1+x^2-L_v)/(2x)$.
+
+
+\Needspace{7\baselineskip}
+\section{\texorpdfstring{Geometric counterexamples and numerical checks}{Appendix B. Geometric counterexamples and numerical checks}}\label{app:checks}
+
+\paragraph{Reversing the third choice}
+In Eq.~\eqref{eq:sharpness} allow either root $V=(k\pm\sqrt{(1-k)(4-k)})/2$ and $0<\rho<1$. At $\tau=0$ either candidate $z\in\{v,w\}$ with first coordinate $z_1$ gives alignment $(1-z_1)/2<1$ and segment gain $(1-z_1)/8<1/4$ from $a$. Both selectors therefore take $b$ and the projection $y$ lies off the other edges. For fixed $k,\rho$ these comparisons persist for sufficiently small $\tau>0$. Both plane projections are feasible as in Theorem~\ref{prop:angle}. With $L_v=5/4-V$,
+\begin{equation}\label{eq:ap-reversal}
+ \frac{(\Delta_v,\Delta_w)}{\tau^2}=(1,\rho),\qquad
+ \frac{(\delta_v,\delta_w)}{\tau^2}=(k,\rho),\qquad
+ \frac{(h_v^2,h_w^2)}{\tau^2}=(kL_v,3\rho/4).
+\end{equation}
+As $k\downarrow0$, the positive root gives $L_v\to1/4$. At $\rho=k/2$, CES chooses $v$ and Frank--Wolfe chooses $w$, retaining only $k/2$ of the CES gain. The negative root gives $L_v\to9/4$. At $\rho=2k$ the choices reverse and CES retains only $2k$ of the Frank--Wolfe gain. These ratios concern additional gain over the first edge.
+
+\paragraph{Sharpness of the two-side bound}
+For small $\theta>0$, write $s=\sin\theta$, $c=\cos\theta$ and take unit vectors
+\begin{equation}\label{eq:ap-side}
+ a=(c,s,0),\quad b=(0,0,1),\quad v=(c,-s,0),\quad q=(\sqrt{1-4\theta^2},0,2\theta).
+\end{equation}
+Break the nearest tie in favor of $a$. The coefficient of $b$ is $t=(1+2\theta-c\sqrt{1-4\theta^2})/2=\theta+O(\theta^2)$. The gain $2t^2$ on $[a,b]$ exceeds $s^2$ on $[a,v]$. Reflection gives the same cost on $[b,v]$ as on $[a,b]$. In the notation of Proposition~\ref{prop:sharp}, $A=\rho=\sqrt2\,t$, $C_0=\sqrt2(1-t)$ and $h_v=2(1-t)s^2$. Thus $x=-A+\sqrt2\,s^2=h_v/C_0-\rho$ attains the lower side constraint. Substitution gives
+\begin{equation}\label{eq:ap-half}
+ \frac{\Delta_v}{h_v}=\frac{h_v}{L_v-x^2}=\frac{1-t}{2-s^2}\longrightarrow\frac12 .
+\end{equation}
+The first inequality in Eq.~\eqref{eq:sharp} is attained and no smaller uniform constant replaces $1/2$. Direct plane projections for six values of $\theta$ confirmed positive weights and the stated gain.
+
+\paragraph{One-probe retention}
+To sample Eq.~\eqref{eq:ap-law} in $O(mp)$ time, sum products of $j$ weights among the first $i$ indices using $e_{i,j}=e_{i-1,j}+w_i e_{i-1,j-1}$, $e_{i,0}=1$ and $e_{i,j}=0$ for $j>i$. Work backwards, including $i$ with probability $w_i e_{i-1,j-1}/e_{i,j}$ when $j$ draws remain. For $k=1$ all gains coincide with their sequential estimates, so a maximizer suffices.
+
+The numerical package reports the separate one-probe check on BANK through MICCS. Its angle floor uses the optimal geometry retrospectively. The label tests use the information available to each bound.
+
+\paragraph{Screening without an angle floor}
+For $B_v<D_{ab}$ we fall back to $[D_{ab}-B_v,D_{ab}]$ when the recovered $m_v$ or $D_{ab}-B_v$ is at most $\varepsilon=10^{-10}$. For $h_v>0$ and $B_v=D_{ab}$, Half and Sides retain the original upper endpoint if any of $A,C_0,D_a-D_{ab},h_v,L_v-2h_v,\rho-h_v/C_0$ is at most $\varepsilon$, checking denominators first. The remaining maximum excludes the fitted vertex. The file \texttt{coverage/certificates.csv} reports the label certificates for Sides and Scan. The numerical package gives the complete comparison, including the fraction of pools reduced to a single vertex.
+
+
+\end{document}

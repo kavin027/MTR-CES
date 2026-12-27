@@ -1,0 +1,4 @@
+method,invalid_accuracy,measured_resolver_calls,median_us,p95_us,max_call_us,timed_unresolved,timed_affected_positions
+SCA,327,981,7.000,9.700,17.600,33,11
+InCA,177,531,4.900,6.440,15.800,21,7
+DLNR,3611,10833,11.100,17.000,192.100,526,183

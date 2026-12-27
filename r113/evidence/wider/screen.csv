@@ -1,0 +1,3 @@
+setting,cells,survivors,contested_decisions,contested_cells,contested_triangles,possible_triangles,verified_cells,verified_triangles,verified_exclusions,max_A_error
+full,1932350,11824,518,1300,439692254,267526106016,1475,463920302,174,3.608224830031759e-16
+cap10,1932350,11582,439,979,112953,182347588,1932350,182347588,1920768,8.326672684688674e-16

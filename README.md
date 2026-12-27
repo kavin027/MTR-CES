@@ -1,8 +1,33 @@
-# MTR-CES (RTIC-R1 codebase)
+# MTR-CES
 
-**Complementary Example Selection for Multi-Triangle Intent Classification with Frozen Encoders**
+**Multi-triangle representation with complementary example selection for training-free intent classification**
+
+Lei Zhang · [v2.0.0](https://github.com/kavin027/RTIC-R1/releases/tag/v2.0.0) · [r113 numerical evidence](r113/) · [Supplementary material S1](https://github.com/kavin027/RTIC-R1/releases/download/v2.0.0/Supplementary-S1.zip)
+
+With a frozen sentence encoder, an intent can have many possible triangles. For each request the classifier selects two examples that complement the nearest one and jointly fits all three weights. The experiments examine when a closer fit changes the final label, including cases where a competing intent gains more than the annotated intent.
+
+## Reproduce the paper
+
+Download the [versioned source ZIP](https://github.com/kavin027/RTIC-R1/archive/refs/tags/v2.0.0.zip) or clone the tag. Use a clean Python 3.13 environment. After extracting a ZIP, start at the installation command in its root directory.
+
+```sh
+git clone --depth 1 --branch v2.0.0 https://github.com/kavin027/RTIC-R1.git
+cd RTIC-R1
+python -m pip install -r requirements.txt
+python -B example.py
+python -B -m unittest discover -s tests -v
+python -B r113/verify_release.py
+```
+
+The reference environment uses NumPy 2.2.1. Keep Python assertions enabled. These commands need no model weights, training or access to private corpora.
+
+The [r113 guide](r113/README.md) explains how to verify all 410 files in S1 and check the 19 numerical fragments in Tables 5–12. The [evidence map](r113/evidence/README.md) covers all eight datasets. The top-level `evidence/` contains earlier results. Use `r113/evidence/` for this article. The classifier itself has not changed since v1.5.0.
+
+## Classifier
 
 MTR-CES stands for Multi-Triangle Representation and Complementary Example Selection. The RTIC class and R1 keys remain available for compatibility. Each request selects a single representative triangle for each intent from its registered examples. Two segment searches choose the partners of the nearest example and a joint projection scores the resulting hull. Three is the minimum support allowing a filled triangle. A larger support can give better predictions.
+
+## Earlier versions
 
 Version 1.5.0 adds [three selectors crossed with three readouts](fw21/README.md). It reconstructs the two actual Frank–Wolfe trials for each class and keeps the chosen support fixed when comparing edges, sequential interpolation and joint projection. A second implementation checks every score in coordinates. The [grouped replay](fw21/replay.py) verifies the classification and risk comparisons, including paired intervals, without model weights or text. The new comparisons are retrospective. The classifier is unchanged.
 
@@ -16,13 +41,11 @@ Version 1.2.0 adds the matched fourth-example controls and retains the numerical
 
 This release accompanies the manuscript by Lei Zhang. It contains a vector-based classifier, the matched scoring kernels, tests, aggregate evidence and numerical checks. The code works offline once its dependencies are installed.
 
-## Quick start
+## Additional checks from earlier releases
 
 The basic classifier needs only NumPy. The nine-cell replay also uses pandas. The commands below also run synthetic geometry tests, which use Numba and SciPy. They were checked with Python 3.13 and NumPy 2.2.1.
 
 ```sh
-git clone --branch v1.5.0 https://github.com/kavin027/RTIC-R1.git
-cd RTIC-R1
 python -m pip install -r four/requirements.txt -r fw21/requirements.txt
 python -B example.py
 python -B fw21/replay.py
@@ -56,7 +79,7 @@ print(model.classify(q).label)                         # intent_C
 
 These toy coordinates illustrate the API. For real requests, embed each registered sentence and each query with the same frozen encoder and preprocessing. Supply one finite nonzero vector per sentence. The interface normalizes vectors, caches within-class distances and uses insertion order for exact ties. Indices start at zero within each intent. Adding an intent leaves existing representations intact, but a new label can win an old request.
 
-## Replicate the reported comparisons
+## Earlier matched comparisons
 
 Run these commands from the repository root without Python optimization flags.
 
@@ -101,4 +124,4 @@ Run `python -B binding17/validate.py` for the aggregate reassignment checks. See
 
 ## Data scope
 
-Only aggregate counts and method summaries are provided here. This repository omits source text, per-request IDs, raw model outputs, weights and embeddings. Obtain the original corpora from their authors under the corresponding terms. The MICCS aggregates in [analysis](analysis) refer to the [J&T Express public partial training release](https://github.com/JTExpress-MICCS/MICCS/tree/cd2cb56b9dea5dd4e3177701f8baf56dcdb4e30d), described by [He et al.](https://aclanthology.org/2026.emnlp-industry.121/). Each record was converted to correctness indicators, grouped by stratum and counted. The source is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The same terms apply to any derivative MICCS data here.
+This release includes grouped counts, anonymized paired outcomes, local indices and method summaries. Original customer requests, private source identifiers, raw model responses, weights and embeddings are excluded. Obtain the original corpora from their authors under the corresponding terms. The MICCS aggregates in [analysis](analysis) refer to the [J&T Express public partial training release](https://github.com/JTExpress-MICCS/MICCS/tree/cd2cb56b9dea5dd4e3177701f8baf56dcdb4e30d), described by [He et al.](https://aclanthology.org/2026.emnlp-industry.121/). Each record was converted to correctness indicators, grouped by stratum and counted. The source is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The same terms apply to any derivative MICCS data here.

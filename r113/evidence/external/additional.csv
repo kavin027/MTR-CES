@@ -1,0 +1,17 @@
+dataset,setting,RT,SCA,count
+MICCS,full,0,0,1065
+MICCS,full,0,1,851
+MICCS,full,1,0,2091
+MICCS,full,1,1,4793
+MICCS,cap10,0,0,2256
+MICCS,cap10,0,1,1992
+MICCS,cap10,1,0,979
+MICCS,cap10,1,1,3573
+ACID,full,0,0,428
+ACID,full,0,1,226
+ACID,full,1,0,1736
+ACID,full,1,1,8652
+ACID,cap10,0,0,741
+ACID,cap10,0,1,455
+ACID,cap10,1,0,1471
+ACID,cap10,1,1,8375

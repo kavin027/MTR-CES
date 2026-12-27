@@ -1,0 +1,17 @@
+{
+  "queries": 11042,
+  "intents": 175,
+  "verified_predictions": [
+    "Near3",
+    "Edge",
+    "CES",
+    "FT",
+    "FW3 (archive against original full scores)"
+  ],
+  "unrestricted_max_abs_score_error": {
+    "CES": 4.440892098500626e-16,
+    "FW3": 0.0,
+    "FT": 4.440892098500626e-16
+  },
+  "visits_per_width": 1932350
+}

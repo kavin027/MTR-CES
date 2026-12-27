@@ -1,0 +1,3 @@
+setting,task,total,pass_scan,inconclusive,guard_present,other
+full,ACID,11042,6609,4433,4432,1
+cap10,ACID,11042,10561,481,479,2

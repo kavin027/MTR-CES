@@ -1,0 +1,3 @@
+task,budget,n,cells,one,two,incomplete,repeat,input_check,donor_check,prediction_check,max_replay_error
+ACID,full,11042,1932350,13,2364,1432,945,match,shared,match,4.440892098500626e-16
+ACID,cap10,11042,1932350,13,3494,2143,1364,match,shared,match,4.440892098500626e-16

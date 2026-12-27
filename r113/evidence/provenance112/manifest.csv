@@ -1,0 +1,9 @@
+catalog,registered_intents,evaluated_intents,full,cap10,requests,full_evidence,cap10_evidence
+BANKING77,77,77,10003,770,3080,reported_only,cap_rule
+HWU64,64,64,8954,640,1076,reported_only,cap_rule
+SNIPS,7,7,672,70,224,fingerprint,cap_rule+fingerprint
+QIC,11,11,1914,110,345,fingerprint,cap_rule+fingerprint
+Curekart,28,20,599,241,448,reported_only,reported_only
+SOFMattress,21,20,319,209,248,reported_only,reported_only
+MICCS,17,17,1181,170,8800,fingerprint,cap_rule+fingerprint
+ACID,175,175,11130,1576,11042,reported_only,reported_only

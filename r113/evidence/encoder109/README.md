@@ -1,0 +1,18 @@
+# Encoder sensitivity on BANKING77 and HWU64
+
+Run `python -B evidence/encoder109/verify.py` from the unpacked package root. This retrospective check requires Python and NumPy only. It uses previously frozen input panels and the original class order. Each encoder has its own costs, strongest competitors and fit groups. No model fitting, new inference or tuning enters this analysis.
+
+## Released numbers
+
+- `comparison.csv` shows absolute correct counts, accuracy gaps in percentage points and the change in the benefit of filling the triangle, (RT − RE) − (NT − NE). It also gives counts, shares and contributions for RT-only and both-matched requests. A contribution divides the net change in correct predictions by **all** requests in that dataset and setting.
+- `moves.csv` cross-tabulates the two encoders' four groups for the same request within a registration setting. X denotes refitted Frank–Wolfe (FT). A fix means a change from FT wrong to RT correct within an encoder. A loss reverses this change. Zero cells are included.
+- `tolerances.csv` repeats the classification and rival checks at five tolerances in squared Euclidean units. `quantiles.csv` records the spread of annotated costs, excess over the anchored optimum, and signed margins. The primary tolerance is 1e-10. No threshold was selected from these data.
+- `matches.npz` contains one paired array for each dataset and setting. Rows are sorted jointly by scalar values, with all identifiers omitted. The first 14 columns describe BGE and the next 14 describe MPNet. Each block contains six correctness bits (NE, NT, RE, RT, FT, A), three costs of the annotated intent (RT, FT, A), three minimum costs among all other intents in that order, and two indicators of whether RT and FT agree respectively on their strongest competing intent and on their overall winner. Order across registration settings has no meaning.
+
+The replay reconstructs the joint correctness histograms stored in `coverage/sensitivity.csv` and checks all BGE fit counts against `decision108/tolerance.csv`. Both settings share request positions. Do not sum them as independent observations. The two English datasets support a sensitivity analysis only.
+
+## Optional reconstruction with authorized input files
+
+`reconstruct.py WORKSPACE NEW_PRIVATE_CACHE` additionally requires pandas, Numba and the original local input tree. Set BLAS to one thread. The script compares each request identifier and text within each setting with the frozen roster. It verifies the text-list fingerprint and the registration and request vectors of the MPNet panels, then checks every NE, NT, RE and RT correctness bit against the archived paired evaluation. Its BGE replay checks the original FT and RT costs, selected rivals and winners against the prior classification run. It reuses the anchored costs computed in the BGE space. In the MPNet space it exhausts all pairs of other examples with the closest anchor for each class and refits the triangle after the two Frank–Wolfe steps. It exports only the paired scalar array to `NEW_PRIVATE_CACHE/matches.npz`. Other files there contain intermediate results for the authorized user and are excluded from the public release.
+
+The original workspace trees used by that optional script include the `kais-representative-faces/accuracy` roster reader and its underlying corpora, the BANK cache from `RTIC-clean1-revision`, and the two encoders' vector panels under `RTIC-R1-Neurocomputing-20261217-revision/revision/private`. It checks prior outcomes from `MTR-CES-Neurocomputing-r21`, `MTR-CES-Neurocomputing-r77`, `CES-r100-budget` and `CES-r102-margin`. The raw texts, vector panels and local data readers do not accompany this public numerical replay.

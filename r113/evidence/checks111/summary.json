@@ -1,0 +1,237 @@
+{
+  "dlnr": {
+    "full": {
+      "n": 25263,
+      "unresolved": 476,
+      "rt_on_unresolved": 329,
+      "net_on_resolved": -306,
+      "net_all": 23,
+      "rt_mean_pct": 86.59460214,
+      "dlnr_mean_pct": 84.93807214,
+      "fallback_mean_pct": 87.09310557
+    },
+    "cap10": {
+      "n": 25263,
+      "unresolved": 707,
+      "rt_on_unresolved": 338,
+      "net_on_resolved": -1264,
+      "net_all": -926,
+      "rt_mean_pct": 78.96920845,
+      "dlnr_mean_pct": 80.63154593,
+      "fallback_mean_pct": 82.27186173
+    }
+  },
+  "system_p95": {
+    "full": {
+      "request_medians": {
+        "rt_fastest": 8,
+        "qic_ms": {
+          "RT": 232.612505,
+          "SCA": 232.888825
+        }
+      },
+      "calls": {
+        "rt_fastest": 7,
+        "qic_ms": {
+          "RT": 276.6253,
+          "SCA": 237.87969
+        }
+      }
+    },
+    "cap10": {
+      "request_medians": {
+        "rt_fastest": 8,
+        "qic_ms": {
+          "RT": 79.20636,
+          "SCA": 234.507895
+        }
+      },
+      "calls": {
+        "rt_fastest": 8,
+        "qic_ms": {
+          "RT": 88.79573,
+          "SCA": 238.728795
+        }
+      }
+    }
+  },
+  "common_encoder_p95": {
+    "full": {
+      "RT": {
+        "request_medians_ms": 133.93175375,
+        "calls_ms": 165.78379
+      },
+      "FW4": {
+        "request_medians_ms": 134.06794,
+        "calls_ms": 167.76371625
+      }
+    },
+    "cap10": {
+      "RT": {
+        "request_medians_ms": 128.33993875,
+        "calls_ms": 153.94405125
+      },
+      "FW4": {
+        "request_medians_ms": 128.58888687,
+        "calls_ms": 151.39477125
+      }
+    }
+  },
+  "cap10_registry": {
+    "net_counts": {
+      "BANKING77": {
+        "n": 3080,
+        "acc": [
+          14,
+          18,
+          9,
+          26,
+          2
+        ],
+        "interaction": [
+          12,
+          3,
+          -2,
+          22,
+          4
+        ]
+      },
+      "Curekart": {
+        "n": 448,
+        "acc": [
+          3,
+          3,
+          5,
+          10,
+          18
+        ],
+        "interaction": [
+          -3,
+          2,
+          6,
+          4,
+          12
+        ]
+      },
+      "HWU64": {
+        "n": 1076,
+        "acc": [
+          25,
+          23,
+          14,
+          16,
+          28
+        ],
+        "interaction": [
+          18,
+          14,
+          12,
+          0,
+          19
+        ]
+      },
+      "MICCS": {
+        "n": 8800,
+        "acc": [
+          122,
+          188,
+          216,
+          231,
+          68
+        ],
+        "interaction": [
+          89,
+          125,
+          145,
+          110,
+          15
+        ]
+      },
+      "QIC": {
+        "n": 345,
+        "acc": [
+          3,
+          0,
+          6,
+          4,
+          7
+        ],
+        "interaction": [
+          3,
+          -1,
+          2,
+          8,
+          7
+        ]
+      },
+      "SNIPS": {
+        "n": 224,
+        "acc": [
+          -1,
+          -2,
+          1,
+          -1,
+          1
+        ],
+        "interaction": [
+          0,
+          -1,
+          -1,
+          0,
+          1
+        ]
+      },
+      "SOFMattress": {
+        "n": 248,
+        "acc": [
+          2,
+          1,
+          0,
+          10,
+          2
+        ],
+        "interaction": [
+          3,
+          2,
+          0,
+          4,
+          3
+        ]
+      }
+    },
+    "acc": {
+      "positive": 30,
+      "zero": 2,
+      "negative": 3
+    },
+    "interaction": {
+      "positive": 26,
+      "zero": 4,
+      "negative": 5
+    },
+    "miccs_interaction_pp": [
+      1.01136364,
+      1.42045455,
+      1.64772727,
+      1.25,
+      0.17045455
+    ]
+  },
+  "miccs_cap10": {
+    "both_edges_correct": 4065,
+    "RT_only": {
+      "n": 147,
+      "initial": 33,
+      "reference": 112,
+      "rival": 2,
+      "ties": 0
+    },
+    "NT_only": {
+      "n": 59,
+      "initial": 11,
+      "reference": 0,
+      "rival": 48,
+      "ties": 0
+    }
+  }
+}

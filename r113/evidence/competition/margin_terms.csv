@@ -1,0 +1,17 @@
+budget,comparator,subset,n11,lost_by,kept_by,count,initial,reference,rival,ties,rival_gained_more_for_keeper,only_reference_differs,only_rival_differs
+cap10,N,both,4065,N,R,147,33,112,2,0,55,36,0
+cap10,N,both,4065,R,N,59,11,0,48,0,2,0,8
+cap10,N,similar,2785,N,R,59,0,58,1,0,19,36,0
+cap10,N,similar,2785,R,N,22,1,0,21,0,1,0,8
+cap10,F,both,4181,F,R,43,8,34,1,0,2,21,0
+cap10,F,both,4181,R,F,18,7,0,11,0,2,0,4
+cap10,F,similar,3623,F,R,24,0,24,0,0,1,21,0
+cap10,F,similar,3623,R,F,9,0,0,9,0,0,0,4
+full,N,both,6293,N,R,174,68,105,1,0,108,8,0
+full,N,both,6293,R,N,45,15,0,30,0,0,0,3
+full,N,similar,2884,N,R,24,0,24,0,0,15,8,0
+full,N,similar,2884,R,N,13,0,0,13,0,0,0,3
+full,F,both,6523,F,R,61,21,32,8,0,13,10,0
+full,F,both,6523,R,F,31,12,4,15,0,3,0,7
+full,F,similar,4437,F,R,18,0,18,0,0,4,10,0
+full,F,similar,4437,R,F,12,0,0,12,0,0,0,7

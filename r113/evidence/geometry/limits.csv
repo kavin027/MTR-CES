@@ -1,0 +1,5 @@
+﻿panel,budget,n,ref_possible,V_possible,losses_max,actual_fixes,actual_losses,wrong_switch,differs_Exact,passed_diff,same_C_diff,C_matches_Exact_diff,A_minus_C,Exact_minus_A
+MICCS,cap10,8800,1,0,0,1,0,0,110,109,109,1,10,14
+MICCS,full,8800,1,2,1,0,1,1,210,208,208,2,27,29
+Six,cap10,5421,2,0,0,2,0,0,23,21,21,2,3,1
+Six,full,5421,2,0,0,2,0,0,29,28,28,1,3,10

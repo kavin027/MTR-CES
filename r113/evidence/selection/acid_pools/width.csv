@@ -1,0 +1,5 @@
+task,K,class_count,already_full,queries
+ACID,3,175,0,11042
+ACID,4,175,0,11042
+ACID,6,175,23,11042
+ACID,10,175,54,11042

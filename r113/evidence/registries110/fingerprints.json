@@ -1,0 +1,101 @@
+{
+  "SNIPS": {
+    "files": {
+      "AddToPlaylist": {
+        "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/AddToPlaylist/train_AddToPlaylist_full.json",
+        "sha256": "fee1b4645352e70ed8a40f1f87c3b53fc3bf75f8ebc82252a22b82c107e75b01"
+      },
+      "BookRestaurant": {
+        "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/BookRestaurant/train_BookRestaurant_full.json",
+        "sha256": "7677e82cd6e9a8191f0a4502568c786278c984900b4796d3628e46f1abf73ef4"
+      },
+      "GetWeather": {
+        "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/GetWeather/train_GetWeather_full.json",
+        "sha256": "86f414b2ad8a993134d85d16e25e5d337beae47cef993c0af2a5f440405c60f6"
+      },
+      "PlayMusic": {
+        "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/PlayMusic/train_PlayMusic_full.json",
+        "sha256": "901ddbe9781d1fdb8196e789c543f80df3d29ca6e237da64947905adcc0312e4"
+      },
+      "RateBook": {
+        "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/RateBook/train_RateBook_full.json",
+        "sha256": "bb43e4b74134300d5766f6b420d0357a63402987a225f6dc92c806c9c040ce04"
+      },
+      "SearchCreativeWork": {
+        "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/SearchCreativeWork/train_SearchCreativeWork_full.json",
+        "sha256": "87b3432de48c71c205aa5238b41d9e3f2d70bdfcd0bea2427544fb9e4bd5e5bb"
+      },
+      "SearchScreeningEvent": {
+        "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/SearchScreeningEvent/train_SearchScreeningEvent_full.json",
+        "sha256": "5447e9440c02e2fb08c3ae16b9f58a4d1332b4bc77fd34691402b02aa4399765"
+      }
+    },
+    "counts": [
+      672,
+      70,
+      224
+    ],
+    "row_sha256": {
+      "full": "796948145675c1448e4f827e475825586948e3e311738847cc430c7e4ab7b466",
+      "cap10": "cc95908c185277ffb38344c6d259994f29de101405cdb826316d3626844691e9",
+      "query": "19ae7e4a2026e50f48f886dd920bbb89c573bd48e5d957bc3f89b0e9dc69f271"
+    },
+    "id_sha256": {
+      "full": "cb00e9c27609e0cb5d19981c615da3d378c50151cbff667cd9045d0290ff0906",
+      "cap10": "cf6cc1328415753eebe8bb89d563a35c20b78e41e625e7c1f42d72f79e20efe2",
+      "query": "a83292211df6278cf4d346a1a21b14dd03e6d96785c922e70f706e351cd6346e"
+    }
+  },
+  "QIC": {
+    "file": {
+      "filename": "KUAKE-QIC.zip",
+      "sha256": "065c25534ca61040a4c33c598ad6924db3bcd359302d952224cebb70821d1143",
+      "url": "https://paddlenlp.bj.bcebos.com/datasets/cblue/KUAKE-QIC.zip"
+    },
+    "train_sha256": "090b296e71e6ca5144a193e2fc32b0297ab662cb689539ced1272198f19bc372",
+    "counts": [
+      1914,
+      110,
+      345
+    ],
+    "row_sha256": {
+      "full": "e01bcb29bc70391a916f1eea5375b57509211290d891bef04686b3c13cde5a70",
+      "cap10": "496ea03ebfc21079d350fa383f2a546799a8771046bec70a147ea00ca2140cdd",
+      "query": "51821608ac9aeb8f46ac441d81e2e6375db614a3813495de634956eb191afc13"
+    },
+    "id_sha256": {
+      "full": "46117f1a91b7ea96a168fdd635d7ffc00a12a4e4382976543d8efd64a0a3119d",
+      "cap10": "be97fd4236954daeb381ebc3abef2dd93f30b24253fc55320df1b0c84b071f11",
+      "query": "535343ca29b54781c73620b1a4fe21e1c0562d588c09ff1047c0b81419e5be36"
+    }
+  },
+  "MICCS": {
+    "file": {
+      "filename": "part_of_training_data_release_candidate_v1.csv",
+      "url": "https://raw.githubusercontent.com/JTExpress-MICCS/MICCS/cd2cb56b9dea5dd4e3177701f8baf56dcdb4e30d/part_of_training_data_release_candidate_v1.csv",
+      "sha256": "dd2e998d6091e93fe724104bf23bda1c3515bebb57539da3217248d1635445bf"
+    },
+    "exclude": [
+      355,
+      3453,
+      4274,
+      4651,
+      6861,
+      7474,
+      7508,
+      8539
+    ],
+    "counts": [
+      1181,
+      170,
+      8800
+    ],
+    "split_sha256": "979e60428e783339f3f28ab9389e9c555c822c21a9707871b0a18ede78b17f59",
+    "sizes_sha256": "bfff7a4c7d7e5bbd5ad64a9cc71eaf300de3fa5a52ef7106392ad4f056c1f811",
+    "id_sha256": {
+      "full": "ee8e6dbb27447a70fb07701f39ce1f83a4d9447a6e179aeeaf13a93fdc526d2d",
+      "cap10": "d0eb5ecc3776c72e95814a872969ec93551540339405b3aabc74d70fecb6bb9c",
+      "query": "14ec31b88bb566e5a28bf0d1ff32f39f49fb38076c8bd9c2993337380b2797fd"
+    }
+  }
+}

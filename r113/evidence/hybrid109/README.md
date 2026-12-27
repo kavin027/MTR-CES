@@ -1,0 +1,24 @@
+# Hybrid costs and decision thresholds
+
+Run `python -B evidence/hybrid109/verify.py` from the extracted project root. The command needs NumPy, Python and both existing numerical tables. It checks the published CSV files without writing. Add `--write` to regenerate them. All analyses are retrospective. They use the annotation to define the two blocks of scores and cannot be used to classify a new request.
+
+## Inputs and alignment
+
+We retained the original eight catalogs under Full and Cap-10, each containing the same 25,263 evaluation positions. The anonymous inputs are `risk106/costs.csv.gz` and `mechanism108/geometry.csv.gz`. The public replay aligns the two multisets using catalog, setting, and the five full-precision scalars m_A, m_FT, m_R, u_FT and u_R. Repeated keys must have identical analysis fields within each table. Every occurrence contributes once. The replay also checks the competitor-change indicator, the symmetric decomposition, and the counts and contributions in `decision108/groups.csv`.
+
+The separate author check `python -B evidence/hybrid109/reconstruct.py PATH_TO_AUTHORIZED_CACHE` needs the original private score archives and their frozen manifests. It checks archive hashes and unique request IDs within each panel, recovers the original winning classes and strongest competitors from class costs, and computes both hybrids by argmin in catalog order. Those decisions agreed with the public replay on all 50,526 positions. No raw requests, vectors or identifiers are distributed here.
+
+## Score swaps
+
+RT and FT use the same triangle fit on different triples. A is the optimal anchored fit. Both matches require excess cost on the annotated class no greater than 1e-10 under each method. The cost improvement test in `risk106/replay.py` requires a drop strictly greater than 1e-10. The gap m is the minimum rival cost minus the annotated cost. Write p for the drop in annotated cost from FT to RT, and v for the drop in the minimum rival cost. The true-only swap gives m_F + p. The rival-only swap gives m_F - v. The complete change gives m_F + p - v. A strict rival event requires the rival-only swap to reproduce the RT correctness outcome while the true-only swap preserves the FT outcome. A zero margin is a tie. Any nonzero magnitude at most 1e-10 enters the boundary band. No such cases arose for the four tested margins. Empty cells for minima mean the corresponding subgroup contained zero events.
+
+- `swaps.csv` separates losses and fixes among joint matches. It records whether the strongest rival changed and whether each rival equals A's winner. The jF test asks whether the RT cost of the original FT rival alone undercuts the FT annotated cost. When the rival changed, this happened on one of 13 Full losses and one of five Cap-10 losses. In all 60 and 76 losses RT chose A's incorrect label. All 61 and 80 reversals met the strict swap test.
+- `opportunities.csv` gives denominators for losses and fixes among joint matches misclassified by A. Only FT-correct cases can be lost. They number 64 and 79. The remaining 772 and 3,439 were opportunities for correction. Competitor identity is determined after fitting and is descriptive. Fields starting with all_ use all requests. Near and rest split all requests at the within-catalog first quartile of the absolute A margin. 
+- N is the catalog or pooled count. Each pp field gives a contribution to the eight-catalog equally weighted difference, with weight 100/(8 n_j) for each request in catalog j. Catalog entries sum to All. Counts always pool positions.
+
+## Direction versus length
+
+In `direction.csv` we restrict attention to FT-correct positions with the same strongest rival under both methods, rival improvement above 1e-10 and a positive true-only margin h = m_F + p. The primary rows use joint matches. The additional rows include all fit groups with this positive margin. For the rival, r is the length of the fitted point and t is the cosine with the query. The symmetric components d = (t_R - t_F)(r_R + r_F) and l = (r_F - r_R)(r_F + r_R - t_F - t_R) satisfy d + l = v. We compare each signed component against h. We also report both fixed-radius direction contrasts 2 r_k (t_R - t_F) and both fixed-cosine length contrasts (r_F - r_R)(r_F + r_R - 2 t_k). Only k = F gives a single-coordinate replacement starting at FT. These artificial costs need not arise from the feasible triangles.
+
+In all 47 and 71 same-competitor losses among joint matches, d exceeded h and l did not. With the FT radius held fixed the direction contrast also exceeded h on every such loss. Among 2,676 and 2,883 corresponding retained correct decisions, d crossed h on eight and thirteen, respectively, but a negative l prevented a reversal. Holding the radius fixed at FT yields eight and twelve for this background check. A large directional term by itself does not imply a change under the complete fitted cost.
+

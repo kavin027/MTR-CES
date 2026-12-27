@@ -1,0 +1,5 @@
+# Matched post hoc reassignment of Frank–Wolfe supports
+Use the fourteen study panels in the archived inputs.csv order. Reuse actual FW3 supports from r21 and jointly refit them (FT), without padding degenerate supports. Check that anchors, labels, and original FT scores match the untouched records. Keep the historical order, geometry, tie handling and precision.
+
+For each candidate intent, use all 100 archived permutations with the same nearest anchor as Near3 and CES. Match donor arrays by their original hashes. When the first two vertices are fixed, use the same rule and random streams on the ordered FW prefix, which can differ from that of CES. Singletons keep their own support. Keep missing third vertices in the multiset, and jointly refit on recipient coordinates. Do not use reference labels to choose any assignments. Report average restored fixes and losses, accuracy, macro recall, and changed support rates. For six catalogs pool by request for accuracy, weight catalogs equally for macro recall. Report MICCS separately. Use the archived comparisons as a cross-check. A single draw denotes one reassignment, not a new test sample.
+

@@ -1,0 +1,22 @@
+[
+  {
+    "panel": 14,
+    "setting": "full",
+    "donor_sha256": [
+      "a6acce0830d95eb4752c91dd3436e431cfb46cf0acb57881b566d8576f593a58",
+      "d0a3c82c31370b253184be469285c18e4a2a71efc8042384e5da8e87b3715195",
+      "f9aa8c6ac0169eb775c4ee240baff12bd6a5c89d5d66fc53c5990917a4c7030c"
+    ],
+    "support_sha256": "bc002d576580e883c741a279b066dc9d4d4458c0b977574b54625d4df0a7c8e2"
+  },
+  {
+    "panel": 15,
+    "setting": "cap10",
+    "donor_sha256": [
+      "c14ae12cad3dd188af84c48885331f303db944cde2cd7f4349ae4f2aeee756b3",
+      "f28062bcd1301c8bb5cdbb5e78e05ed53c22341e2ce3ac81abac8143bc667192",
+      "9e5d84ad004a7fcef624d3d0de6bce676aa70550ff94534c461a915b967b2944"
+    ],
+    "support_sha256": "aa2dc2058fdf8478bfc6e1b8656c873d98200f1d7df262881636098659bf908b"
+  }
+]

@@ -1,0 +1,438 @@
+% Run pdflatex twice in this directory. The only external asset is classrecall.pdf.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=21mm,top=22mm,bottom=20mm,headheight=15pt,headsep=11pt,footskip=26pt]{geometry}
+\usepackage{amsmath,newtxtext,newtxmath,booktabs,graphicx,microtype,caption}
+\usepackage{fancyhdr,xcolor,enumitem}
+\usepackage[hidelinks,pdftitle={MTR-CES | Supplementary analyses of example selection and interpolation}]{hyperref}
+\definecolor{ink}{HTML}{173B54}
+\definecolor{quiet}{HTML}{344F60}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\captionsetup{hypcap=false,labelfont={bf,color=ink},labelsep=period,font=small,justification=raggedright,
+  singlelinecheck=false,skip=5pt}
+\captionsetup[table]{position=top}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\textbf{MTR-CES}\quad Supplementary numerical results}
+\fancyhead[R]{\small\sffamily\color{quiet}Intent classification}
+\fancyfoot[C]{\small\sffamily\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newcommand{\topic}[1]{\pdfbookmark[1]{#1}{topic\thepage}{\LARGE\bfseries\color{ink}#1\par}}
+\newcommand{\parttitle}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\note}[1]{\par{\small\color{quiet}#1\par}}
+\newenvironment{displaytable}[2]{\par\smallskip\begin{minipage}{\linewidth}\small
+  \captionof{table}{#1}\label{#2}\centering}{\end{minipage}\par\smallskip}
+\begin{document}
+\renewcommand{\arraystretch}{1.05}
+\topic{Candidate pools and reassignment}
+
+MTR-CES predicts the intent whose triangle is closest to the request. Full uses all registered examples. Cap-10 retains at most ten per intent. We evaluate 25,263 requests per setting and weight the eight datasets equally. Accuracy weights requests equally within each dataset. Macro recall weights evaluated intents equally.
+
+\parttitle{Restricting the available examples}
+Starting at the nearest example $a$ per intent, $N$ adds the next two nearest. Frank--Wolfe ($F$) ranks candidates by initial descent and complementary example selection (CES, $R$) by the drop in squared distance after line search. Spread takes the point farthest from $a$, then maximizes minimum distance to the pair.
+
+Each rule uses the same $K$ nearest candidates per intent, or all if fewer. Fit $E$ searches the three edges. Fit $T$ projects onto the closed triangle. Near3, refitted Frank--Wolfe and MTR-CES denote $NT$, $FT$ and $RT$.
+
+\begin{displaytable}{Mean accuracy (\%) under a common candidate pool.}{tab:pools}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+& \multicolumn{2}{c}{Best edge} & \multicolumn{4}{c}{Joint projection} & MTR-CES minus $FT$\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}\cmidrule(l){8-8}
+$K$ & Frank--Wolfe ($FE$) & CES ($RE$) & Near3 & Spread & $FT$ & MTR-CES & Difference (pp) [95\% CI]\\\midrule
+\multicolumn{8}{@{}l}{\emph{Full registration}}\\
+3 & \textbf{84.89} & \textbf{84.89} & \textbf{85.12} & \textbf{85.12} & \textbf{85.12} & \textbf{85.12} & $0.00\,[0.00,0.00]$\\
+4 & \textbf{85.36} & \textbf{85.36} & 85.12 & \textbf{85.63} & 85.48 & 85.50 & $+0.02\,[-0.01,0.05]$\\
+6 & 85.53 & \textbf{85.58} & 85.12 & \textbf{85.87} & 85.75 & 85.86 & $+0.10\,[-0.04,0.27]$\\
+10 & 85.89 & \textbf{85.99} & 85.12 & 86.29 & \textbf{86.55} & 86.46 & $-0.09\,[-0.31,0.12]$\\
+All & 85.81 & \textbf{86.04} & 85.12 & 84.09 & 86.58 & \textbf{86.59} & $+0.02\,[-0.37,0.38]$\\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Cap-10 registration}}\\
+3 & \textbf{76.94} & \textbf{76.94} & \textbf{78.06} & \textbf{78.06} & \textbf{78.06} & \textbf{78.06} & $0.00\,[0.00,0.00]$\\
+4 & \textbf{77.20} & 77.19 & 78.06 & 78.46 & \textbf{78.57} & 78.56 & $0.00\,[-0.03,0.02]$\\
+6 & \textbf{77.27} & 77.19 & 78.06 & 78.46 & \textbf{78.96} & 78.86 & $-0.10\,[-0.33,0.12]$\\
+10 & \textbf{77.28} & 77.27 & 78.06 & 76.00 & 78.85 & \textbf{78.97} & $+0.12\,[-0.14,0.38]$\\
+\bottomrule\end{tabular*}
+\end{displaytable}
+\note{Bold marks the highest accuracy per fit. We compute differences in percentage points (pp) before rounding. Pointwise 95\% confidence intervals (CIs) use 10,000 paired bootstrap draws within dataset and reference intent with fixed registries.}
+
+At Full, $K=10$ gives a request-specific shortlist. At Cap-10 it admits the entire registry. Spread led at $K=4$ and $6$ at Full but trailed Near3 with all examples in either setting. Every interval for $RT-FT$ included zero.
+
+\parttitle{Exchanging partners between requests}
+Requests with the same anchor within an intent exchanged both partners in random cycles. A second control exchanged only the third example within each selector's ordered pairs $(a,b)$. The groups can differ between $F$ and $R$. Singletons kept their choices. Each cycle preserved set frequencies. We refitted all weights.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}\toprule
+& &\multicolumn{3}{c}{Full registration}&\multicolumn{3}{c}{Cap-10 registration}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Fixed & Method & Changed & Accuracy & Drop [range] & Changed & Accuracy & Drop [range]\\\midrule
+Anchor $a$ & Near3 & 79.1 & 82.45 & $2.67\,[2.29,3.12]$ & 85.4 & 75.89 & $2.17\,[1.61,2.64]$\\
+ & $FT$ & 84.1 & \textbf{83.00} & $3.58\,[3.22,3.93]$ & 91.1 & \textbf{76.27} & $2.58\,[2.11,3.06]$\\
+ & MTR-CES & 84.6 & 82.62 & $3.97\,[3.58,4.53]$ & 93.8 & 76.20 & $2.77\,[2.26,3.36]$\\
+\midrule
+Pair $(a,b)$ & $FT$ & 22.5 & 85.83 & $0.75\,[0.58,0.89]$ & 66.0 & 78.07 & $0.79\,[0.50,1.08]$\\
+ & MTR-CES & 19.2 & \textbf{86.35} & $0.25\,[0.13,0.36]$ & 66.8 & \textbf{78.11} & $0.86\,[0.58,1.16]$\\
+\bottomrule\end{tabular*}\par}
+\note{Changed gives the percentage of requests whose original winner received a different set. Bold marks the highest mean accuracy (\%) within each control. Drops (pp) and their central 95\% ranges describe 100 reassignments on fixed requests.}
+
+Exchanging both partners cut the MTR-CES lead over Near3 to 0.17 points at Full and 0.30 at Cap-10. Exchanging only the third cost MTR-CES 0.25 and 0.86 points, respectively.
+
+\renewcommand{\arraystretch}{1.12}
+\clearpage
+\topic{Sequential interpolation and joint fitting}
+Let $y$ be the closest point to the request on the first edge $[a,b]$, and let $v$ be the third vertex. The sequential fit $S$ searches the segment $[y,v]$, keeping the first two weights in a fixed ratio. Moving directly from $E$ to $S$ can remove the best edge point. The union $H=E\cup S$ keeps it available. Each intent takes the lower of its two costs before classification. The step $H\to T$ then allows all three weights to vary jointly.
+
+Write $A_{X,B}$ for the accuracy in percent of selector $X$ under fit $B$. For $X=N$ or $F$, the interaction
+\[
+ I(R,X)=(A_{R,T}-A_{R,E})-(A_{X,T}-A_{X,E})
+\]
+measures how much more CES gains from interpolation. The two panels below split this contrast at $H$. The point estimates add before rounding. The interval endpoints cannot be added.
+
+\begin{displaytable}{Differences in accuracy gains at each interpolation step (percentage points).}{tab:paths}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{Full registration}&\multicolumn{2}{c}{Cap-10 registration}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Dataset & $R-N$ [95\% CI] & $R-F$ [95\% CI] & $R-N$ [95\% CI] & $R-F$ [95\% CI]\\\midrule
+\multicolumn{5}{@{}l}{\emph{(a) Adding the sequential segment to the edges ($E\to H$)}}\\
+BANK & $0.36\;[0.00,{0.71}]$ & $0.03\;[-0.29,{0.36}]$ & $0.32\;[-0.13,{0.78}]$ & $-0.03\;[-0.32,{0.26}]$\\
+HWU & $0.37\;[-0.46,{1.21}]$ & $0.09\;[-0.56,{0.74}]$ & $0.84\;[-0.37,{1.95}]$ & $-0.19\;[-0.74,{0.37}]$\\
+SNIPS & $1.79\;[0.45,{3.57}]$ & $0.45\;[-0.89,{2.23}]$ & $-0.45\;[-3.13,{2.23}]$ & $0.00\;[0.00,{0.00}]$\\
+QIC & $-0.29\;[-2.61,{2.32}]$ & $-0.29\;[-2.03,{1.45}]$ & $2.90\;[0.29,{5.51}]$ & $0.87\;[-0.58,{2.61}]$\\
+Cure & $2.23\;[0.67,{4.02}]$ & $-0.45\;[-1.56,{0.67}]$ & $0.45\;[-1.34,{2.23}]$ & $-0.22\;[-1.12,{0.67}]$\\
+SOF & $-2.42\;[-4.44,{-0.40}]$ & $-0.81\;[-2.42,{0.81}]$ & $-1.21\;[-3.63,{1.21}]$ & $0.40\;[-1.21,{2.02}]$\\
+MICCS & $1.57\;[0.94,{2.18}]$ & $0.09\;[-0.40,{0.57}]$ & $1.22\;[0.60,{1.85}]$ & $0.13\;[-0.25,{0.50}]$\\
+ACID & $0.19\;[-0.02,{0.40}]$ & $0.03\;[-0.14,{0.18}]$ & $0.35\;[0.09,{0.62}]$ & $0.02\;[-0.14,{0.18}]$\\
+\cmidrule{1-5}
+\textbf{Average} & $\mathbf{0.47}\;[-0.04,{0.99}]$ & $\mathbf{-0.11}\;[-0.51,{0.28}]$ & $\mathbf{0.55}\;[-0.08,{1.18}]$ & $\mathbf{0.12}\;[-0.21,{0.46}]$\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{(b) Allowing all three weights to vary jointly ($H\to T$)}}\\
+BANK & $-0.10\;[-0.23,{0.00}]$ & $-0.06\;[-0.19,{0.06}]$ & $0.00\;[-0.19,{0.19}]$ & $0.06\;[-0.06,{0.19}]$\\
+HWU & $0.19\;[-0.19,{0.56}]$ & $0.19\;[0.00,{0.46}]$ & $0.19\;[-0.19,{0.56}]$ & $0.09\;[0.00,{0.28}]$\\
+SNIPS & $-0.45\;[-1.34,{0.00}]$ & $-0.45\;[-1.34,{0.00}]$ & $0.00\;[0.00,{0.00}]$ & $0.00\;[0.00,{0.00}]$\\
+QIC & $-0.29\;[-0.87,{0.00}]$ & $0.00\;[0.00,{0.00}]$ & $0.29\;[0.00,{0.87}]$ & $0.29\;[0.00,{0.87}]$\\
+Cure & $-0.67\;[-1.79,{0.22}]$ & $-0.22\;[-0.67,{0.00}]$ & $-0.45\;[-1.34,{0.45}]$ & $-0.45\;[-1.12,{0.00}]$\\
+SOF & $0.00\;[0.00,{0.00}]$ & $-0.40\;[-1.21,{0.00}]$ & $0.00\;[0.00,{0.00}]$ & $0.00\;[0.00,{0.00}]$\\
+MICCS & $0.16\;[-0.01,{0.33}]$ & $0.16\;[0.00,{0.32}]$ & $0.19\;[0.00,{0.39}]$ & $0.08\;[-0.08,{0.25}]$\\
+ACID & $0.00\;[-0.06,{0.06}]$ & $0.01\;[-0.05,{0.06}]$ & $0.00\;[-0.09,{0.08}]$ & $0.02\;[-0.05,{0.09}]$\\
+\cmidrule{1-5}
+\textbf{Average} & $\mathbf{-0.14}\;[-0.34,{0.03}]$ & $\mathbf{-0.10}\;[-0.28,{0.04}]$ & $\mathbf{0.03}\;[-0.11,{0.17}]$ & $\mathbf{0.01}\;[-0.10,{0.12}]$\\
+\bottomrule\end{tabular*}
+\end{displaytable}
+
+\parttitle{How much the choice of path matters}
+For CES, $S$ and $H$ agreed on correctness in all 50,526 evaluations. They differed in 14 for nearest selection. Adding the segment increased mean CES accuracy by 0.63 points at Full and 1.69 at Cap-10. Joint refitting then changed accuracy by $-0.07$ $[-0.22,0.03]$ and $+0.01$ $[-0.10,0.12]$ points. Macro recall changed by $-0.05$ and $+0.06$ points in this second step, with both intervals including zero.
+
+On MICCS at Cap-10, $E\to H$ added 274 net correct decisions for CES and 167 for nearest selection. The difference of 107 accounts for 86\% of the interaction of 124. Joint fitting added 12 for CES and cost five for nearest selection. Using $S$ alone in place of $H$ split the same total into $106+18$. Swapping the last two vertices after selection moved the segment but preserved the triangle and gave $115+9$. We tested the swap on BANK through MICCS. A request can switch twice.
+
+On ACID at Cap-10, $E\to H$ accounted for the entire net difference of 39 (97 versus 58). Joint fitting corrected five CES errors and introduced five. At Full, CES gained 20 correct decisions from the segment and lost two on balance from joint fitting.
+
+\clearpage
+\topic{Third examples with equal edge scores}
+Holding the CES pair $(a,b)$ fixed, we evaluated every remaining example $v$ by its best squared distance on the three edges. We retained all minimizers for each request and intent. A tie means exact equality in the recorded binary64 computation. Different triangles can have the same best edge score, yet give different predictions once the classifier can use their interiors.
+
+\textbf{First} and \textbf{Last} select the smallest and largest registration indices in the tied set. \textbf{Raw} maximizes the initial alignment $h_v=\langle q-y,v-y\rangle$ for request vector $q$. $\boldsymbol{Y}$ minimizes squared distance after a line search along $[y,v]$. Raw and $Y$ prefer the smallest index for residual ties or when no step improves the pair. Each rule then projects jointly. MTR-CES ($RT$) applies the criterion of $Y$ to all remaining candidates.
+
+\begin{displaytable}{Accuracy of third-example selection rules with a fixed CES pair.}{tab:ties}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrr@{}}\toprule
+\multicolumn{13}{@{}l}{\emph{(a) Common edge accuracy and accuracy after joint projection (\%)}}\\
+&\multicolumn{6}{c}{Full registration}&\multicolumn{6}{c}{Cap-10 registration}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+Dataset & Edge & First & Last & Raw & $Y$ & $RT$ & Edge & First & Last & Raw & $Y$ & $RT$\\\midrule
+BANK & 94.06 & 93.93 & 93.96 & \textbf{94.25} & 94.22 & \textbf{94.25} & 89.51 & 89.48 & 89.22 & 89.74 & \textbf{89.81} & 89.77\\
+HWU & 90.89 & 90.99 & 91.08 & 90.80 & 91.08 & \textbf{91.17} & 84.11 & 84.29 & 84.39 & \textbf{85.22} & 85.04 & 85.13\\
+SNIPS & 95.09 & 95.98 & 95.98 & \textbf{97.32} & 95.98 & 95.98 & 94.20 & 95.09 & \textbf{96.43} & 95.54 & 95.54 & 95.54\\
+QIC & 67.54 & \textbf{71.30} & \textbf{71.30} & 68.99 & 68.99 & 68.99 & 56.23 & 57.97 & 59.13 & \textbf{61.16} & \textbf{61.16} & \textbf{61.16}\\
+Cure & 89.96 & \textbf{90.85} & 90.40 & 90.18 & 90.63 & 90.63 & 78.35 & 79.69 & \textbf{80.36} & 78.79 & 78.79 & 79.02\\
+SOF & 81.45 & \textbf{80.65} & 80.24 & 80.24 & 79.84 & 79.44 & 79.44 & \textbf{81.85} & \textbf{81.85} & 80.24 & 80.65 & 80.24\\
+MICCS & 76.18 & 76.17 & 76.35 & 77.90 & 78.13 & \textbf{78.23} & 48.58 & 49.26 & 50.85 & 51.61 & 51.68 & \textbf{51.73}\\
+ACID & 93.91 & 94.04 & 93.99 & 94.00 & 94.04 & \textbf{94.08} & 88.30 & 88.60 & 88.82 & 89.11 & 89.14 & \textbf{89.17}\\
+\cmidrule{1-13}
+\textbf{Average} & 86.13 & \textbf{86.74} & 86.66 & 86.71 & 86.61 & 86.59 & 77.34 & 78.28 & 78.88 & 78.93 & \textbf{78.98} & 78.97\\
+\bottomrule\end{tabular*}
+\par\medskip
+\setlength{\tabcolsep}{1pt}\fontsize{9pt}{11pt}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+\multicolumn{7}{@{}l}{\emph{(b) Paired accuracy differences in percentage points [95\% CI]}}\\
+&\multicolumn{3}{c}{Full registration}&\multicolumn{3}{c}{Cap-10 registration}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Dataset & $Y-\mathrm{First}$ & $Y-\mathrm{Raw}$ & $RT-Y$ & $Y-\mathrm{First}$ & $Y-\mathrm{Raw}$ & $RT-Y$\\\midrule
+BANK & $0.29\mkern2mu[0.00{,}{0.58}]$ & $-0.03\mkern2mu[-0.19{,}{0.13}]$ & $0.03\mkern2mu[-0.06{,}{0.16}]$ & $0.32\mkern2mu[-0.07{,}{0.75}]$ & $0.06\mkern2mu[-0.10{,}{0.23}]$ & $-0.03\mkern2mu[-0.10{,}{0.00}]$\\
+HWU & $0.09\mkern2mu[-0.65{,}{0.84}]$ & $0.28\mkern2mu[-0.09{,}{0.65}]$ & $0.09\mkern2mu[0.00{,}{0.28}]$ & $0.74\mkern2mu[-0.09{,}{1.58}]$ & $-0.19\mkern2mu[-0.46{,}{0.00}]$ & $0.09\mkern2mu[0.00{,}{0.28}]$\\
+SNIPS & $0.00\mkern2mu[-1.79{,}{1.79}]$ & $-1.34\mkern2mu[-3.13{,}{0.00}]$ & $0.00\mkern2mu[0.00{,}{0.00}]$ & $0.45\mkern2mu[-1.34{,}{2.23}]$ & $0.00\mkern2mu[0.00{,}{0.00}]$ & $0.00\mkern2mu[0.00{,}{0.00}]$\\
+QIC & $-2.32\mkern2mu[-4.93{,}{0.00}]$ & $0.00\mkern2mu[-0.87{,}{0.87}]$ & $0.00\mkern2mu[0.00{,}{0.00}]$ & $3.19\mkern2mu[0.29{,}{6.09}]$ & $0.00\mkern2mu[0.00{,}{0.00}]$ & $0.00\mkern2mu[0.00{,}{0.00}]$\\
+Cure & $-0.22\mkern2mu[-1.56{,}{1.12}]$ & $0.45\mkern2mu[0.00{,}{1.12}]$ & $0.00\mkern2mu[0.00{,}{0.00}]$ & $-0.89\mkern2mu[-2.46{,}{0.45}]$ & $0.00\mkern2mu[-0.67{,}{0.67}]$ & $0.22\mkern2mu[0.00{,}{0.67}]$\\
+SOF & $-0.81\mkern2mu[-2.42{,}{0.81}]$ & $-0.40\mkern2mu[-1.21{,}{0.00}]$ & $-0.40\mkern2mu[-1.21{,}{0.00}]$ & $-1.21\mkern2mu[-3.63{,}{0.81}]$ & $0.40\mkern2mu[0.00{,}{1.21}]$ & $-0.40\mkern2mu[-1.21{,}{0.00}]$\\
+MICCS & $1.95\mkern2mu[1.42{,}{2.51}]$ & $0.23\mkern2mu[-0.01{,}{0.47}]$ & $0.10\mkern2mu[-0.02{,}{0.24}]$ & $2.42\mkern2mu[1.86{,}{2.99}]$ & $0.07\mkern2mu[-0.14{,}{0.27}]$ & $0.05\mkern2mu[-0.03{,}{0.13}]$\\
+ACID & $0.00\mkern2mu[-0.17{,}{0.17}]$ & $0.05\mkern2mu[-0.02{,}{0.12}]$ & $0.04\mkern2mu[-0.02{,}{0.09}]$ & $0.54\mkern2mu[0.32{,}{0.77}]$ & $0.04\mkern2mu[-0.04{,}{0.11}]$ & $0.03\mkern2mu[-0.03{,}{0.08}]$\\
+\cmidrule{1-7}
+\textbf{Average} & $\mathbf{-0.13}\mkern2mu[-0.60{,}{0.34}]$ & $\mathbf{-0.10}\mkern2mu[-0.36{,}{0.14}]$ & $\mathbf{-0.02}\mkern2mu[-0.13{,}{0.06}]$ & $\mathbf{0.70}\mkern2mu[0.13{,}{1.26}]$ & $\mathbf{0.05}\mkern2mu[-0.07{,}{0.18}]$ & $\mathbf{-0.01}\mkern2mu[-0.13{,}{0.09}]$\\
+\bottomrule\end{tabular*}
+\end{displaytable}
+\note{Edge applies to First, Last, Raw and $Y$. Only $RT$ may select outside the tied set. All requests enter the accuracy calculation, including those with a unique minimizer. Bold in panel (a) marks the highest joint accuracy per dataset and setting.}
+
+\parttitle{Dependence on the comparator}
+On MICCS at Cap-10, all eight candidates tied in 132,016 of 149,600 request--intent comparisons (88.25\%). Across the eight datasets, $Y$ outperformed First on six at Cap-10. Its mean advantage was 0.70 points $[0.13,1.26]$ over First and 0.09 $[-0.44,0.64]$ over Last. On QIC, $Y$ gained 11 correct decisions over First at Cap-10 and lost eight at Full.
+
+Against First, $Y$ gained 213 correct predictions on MICCS and 60 on ACID at Cap-10. Against Raw, the respective gains fell to six and four. Mean differences between $Y$ and Raw were $-0.10$ points at Full and $+0.05$ at Cap-10. Releasing the edge constraint changed accuracy by $-0.02$ and $-0.01$ points, respectively. All four intervals included zero. The evidence for an advantage of sequential scoring therefore depends on the tie-breaking rule used for comparison.
+
+\clearpage
+\topic{Competition between intents}
+For request $j$, let $z_j^{X,B}$ indicate a correct prediction by selector $X$ and fit $B$. Its contribution to the interaction in counts is
+\[
+ d_j=(z_j^{R,T}-z_j^{R,E})-(z_j^{X,T}-z_j^{X,E}),\qquad X\in\{N,F\}.
+\]
+When both edge predictions are correct, summing $d_j$ gives the losses avoided by CES ($P$). When both are wrong, the sum gives the extra fixes by CES ($Q$), even if the predicted labels differ. The remaining requests start with one correct prediction and contribute $U$. A simultaneous fix for CES and loss for $X$ gives $d_j=2$. The reverse gives $-2$.
+
+\begin{displaytable}{Contributions to the accuracy interaction by edge correctness (percentage points).}{tab:flows}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
+&\multicolumn{4}{c}{Full registration}&\multicolumn{4}{c}{Cap-10 registration}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Dataset & $100P/n$ & $100Q/n$ & $100U/n$ & $I$ & $100P/n$ & $100Q/n$ & $100U/n$ & $I$\\\midrule
+\multicolumn{9}{@{}l}{\emph{(a) CES minus nearest selection ($R-N$)}}\\
+BANK & $0.03$ & $0.19$ & $0.03$ & $0.26$ & $0.13$ & $0.32$ & $-0.13$ & $0.32$\\
+HWU & $0.37$ & $0.19$ & $0.00$ & $0.56$ & $0.46$ & $1.02$ & $-0.46$ & $1.02$\\
+SNIPS & $0.45$ & $0.89$ & $0.00$ & $1.34$ & $0.89$ & $-0.45$ & $-0.89$ & $-0.45$\\
+QIC & $1.16$ & $-1.45$ & $-0.29$ & $-0.58$ & $1.45$ & $0.87$ & $0.87$ & $3.19$\\
+Cure & $0.67$ & $1.12$ & $-0.22$ & $1.56$ & $-0.45$ & $-0.22$ & $0.67$ & $0.00$\\
+SOF & $-0.40$ & $-0.81$ & $-1.21$ & $-2.42$ & $-0.81$ & $0.00$ & $-0.40$ & $-1.21$\\
+MICCS & $1.47$ & $0.17$ & $0.09$ & $1.73$ & $1.00$ & $0.43$ & $-0.02$ & $1.41$\\
+ACID & $0.05$ & $0.09$ & $0.05$ & $0.19$ & $0.14$ & $0.29$ & $-0.07$ & $0.35$\\
+\cmidrule{1-9}
+\textbf{Average} & $\mathbf{0.47}$ & $\mathbf{0.05}$ & $\mathbf{-0.19}$ & $\mathbf{0.33}$ & $\mathbf{0.35}$ & $\mathbf{0.28}$ & $\mathbf{-0.06}$ & $\mathbf{0.58}$\\
+\midrule
+\multicolumn{9}{@{}l}{\emph{(b) CES minus Frank--Wolfe selection ($R-F$)}}\\
+BANK & $0.03$ & $0.10$ & $-0.16$ & $-0.03$ & $-0.03$ & $0.13$ & $-0.06$ & $0.03$\\
+HWU & $0.09$ & $0.19$ & $0.00$ & $0.28$ & $-0.09$ & $0.19$ & $-0.19$ & $-0.09$\\
+SNIPS & $0.00$ & $-0.45$ & $0.45$ & $0.00$ & $0.00$ & $0.00$ & $0.00$ & $0.00$\\
+QIC & $0.87$ & $-1.16$ & $0.00$ & $-0.29$ & $0.00$ & $0.29$ & $0.87$ & $1.16$\\
+Cure & $0.00$ & $0.22$ & $-0.89$ & $-0.67$ & $-0.45$ & $0.00$ & $-0.22$ & $-0.67$\\
+SOF & $-0.81$ & $0.00$ & $-0.40$ & $-1.21$ & $-0.40$ & $0.40$ & $0.40$ & $0.40$\\
+MICCS & $0.34$ & $0.28$ & $-0.38$ & $0.25$ & $0.28$ & $0.15$ & $-0.23$ & $0.20$\\
+ACID & $0.03$ & $0.03$ & $-0.02$ & $0.04$ & $0.02$ & $0.11$ & $-0.09$ & $0.04$\\
+\cmidrule{1-9}
+\textbf{Average} & $\mathbf{0.07}$ & $\mathbf{-0.10}$ & $\mathbf{-0.18}$ & $\mathbf{-0.20}$ & $\mathbf{-0.08}$ & $\mathbf{0.16}$ & $\mathbf{0.06}$ & $\mathbf{0.13}$\\
+\bottomrule\end{tabular*}
+\end{displaytable}
+\note{Every component uses all $n$ requests in the dataset. Before rounding, $I=100(P+Q+U)/n$. A positive value favors CES in the change from edge fitting to joint projection.}
+
+\parttitle{Preserving correct predictions}
+Against nearest selection, CES avoided more losses on shared successes in seven datasets at Full and six at Cap-10. At Full on QIC, it avoided four losses but made five fewer fixes on shared errors. On SOF at Full all three components favored nearest selection.
+
+Restricting the denominator to the $n_{11}$ shared successes gives the loss-rate difference $100P/n_{11}$. Relative to nearest selection, the average reduction was 0.64 points $[0.24,1.04]$ at Full and 0.62 $[0.19,1.08]$ at Cap-10. Against Frank--Wolfe it was 0.12 $[-0.15,0.39]$ and $-0.08$ $[-0.33,0.15]$, respectively.
+
+On MICCS at Cap-10, the two edge rules $RE$ and $NE$ both succeeded on 4,065 requests. Of these, 147 remained correct only under CES and 59 only under nearest selection, giving $P=88$. The 4,388 shared errors yielded $Q=38$ (388 versus 350 fixes), and the 347 mixed starts gave $U=-2$. Thus $88+38-2=124$ net decisions, or 1.41 points $[0.80,2.05]$.
+
+Across all eight datasets, the mean interaction against nearest selection was 0.33 points $[-0.18,0.84]$ at Full and 0.58 $[-0.05,1.22]$ at Cap-10. Both intervals span zero.
+
+\clearpage
+\topic{How a rival overtakes the winner}
+Let $m_E$ be the best rival's squared distance minus the reference intent's squared distance on the edges. Moving to the full triangle reduces the reference distance by $g_\ell$ and the smallest rival distance by $a_{\rm rival}$. The closest rival may change. The final margin is $m_T=m_E+g_\ell-a_{\rm rival}$. A negative margin means that a rival wins. Catalog order resolves ties.
+
+\parttitle{Two MICCS requests at Cap-10}
+The following examples have the same initial margin across selectors within each request. The numbers are in units of $10^{-3}$ and use the one-based request positions in the MICCS roster.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+Request & Selector & Initial margin $m_E$ & Reference gain $g_\ell$ & Rival gain $a_{\rm rival}$ & Final margin $m_T$\\\midrule
+492 & Nearest & 0.845 & 6.751 & 8.317 & $-0.721$\\
+ & CES & 0.845 & 8.504 & 8.317 & $+1.032$\\
+\midrule
+543 & Nearest & 5.587 & 9.921 & 5.448 & $+10.061$\\
+ & CES & 5.587 & 9.921 & 15.741 & $-0.233$\\
+\bottomrule\end{tabular*}\par}
+For request 492 the same rival gain erased the initial lead only with nearest selection. CES improved the reference fit enough to keep the label. For request 543 the reference gains were equal, but a larger rival gain under CES overturned the correct decision. Each margin uses the unrounded terms.
+
+Among the 147 decisions preserved only by CES, the largest favorable contribution came from a larger reference gain in 112 cases, a larger initial lead in 33 and a smaller rival gain in two. A larger rival gain under CES was the leading term in 48 of the 59 reverse cases. These components can act together.
+
+\parttitle{Changing the third vertex by exhaustive completion}
+Exhaustive completion (C) fixes the first two CES examples and tests every remaining third vertex by joint projection. Let $w$ denote the MTR-CES winner, $\widehat D_c$ the squared distance to intent $c$ under MTR-CES and $\epsilon_c$ its decrease under C. The new gap to rival $c$ is $(\widehat D_c-\widehat D_w)-(\epsilon_c-\epsilon_w)$. To catch the winner, a rival must gain at least the initial gap in excess of the winner's own gain.
+
+\begin{displaytable}{Third-vertex differences and label changes under completion (\% of decisions).}{tab:bridge}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
+&\multicolumn{4}{c}{Full registration}&\multicolumn{4}{c}{Cap-10 registration}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Dataset & Any & Rivals & Winner & Switch & Any & Rivals & Winner & Switch\\\midrule
+BANK & 99.29 & 92.99 & 6.27 & 0.032 & 96.62 & 93.12 & 3.51 & 0.000\\
+HWU & 96.47 & 90.71 & 5.76 & 0.000 & 91.08 & 87.64 & 3.44 & 0.000\\
+SNIPS & 29.91 & 26.34 & 3.57 & 0.000 & 24.55 & 21.43 & 3.13 & 0.000\\
+QIC & 31.88 & 26.96 & 4.93 & 0.000 & 21.45 & 20.29 & 1.16 & 0.000\\
+Cure & 72.99 & 67.41 & 5.58 & 0.000 & 66.96 & 61.83 & 4.91 & 0.223\\
+SOF & 70.97 & 64.92 & 5.65 & 0.403 & 64.52 & 60.48 & 3.63 & 0.403\\
+MICCS & 51.89 & 47.03 & 4.83 & 0.023 & 38.03 & 35.52 & 2.50 & 0.011\\
+ACID & 99.97 & 94.19 & 5.77 & 0.009 & 99.90 & 96.31 & 3.57 & 0.018\\
+\midrule
+Average & 69.17 & 63.82 & 5.29 & 0.058 & 62.89 & 59.58 & 3.23 & 0.082\\
+\bottomrule\end{tabular*}
+\end{displaytable}
+\note{Any counts decisions with at least one changed third vertex. Among these, Rivals and Winner distinguish preserved labels with changes confined to rivals from preserved labels with changes involving the original winner. Switch counts changes of label.}
+
+Among 50,526 decisions, 39,304 involved a changed vertex. In 37,112, only rivals changed and the winner stayed ahead. In 2,182, the winner changed its own vertex and still won. Freezing the winner's distance let a rival reach it in eleven cases. Allowing the winner to improve left ten switches. C corrected six errors, introduced three and replaced one wrong label with another.
+\clearpage
+\topic{Certifying agreement with completion}
+For a fixed CES pair, write $\delta_v$ and $\Delta_v$ for the reductions in squared distance over the first edge from the segment and full triangle, respectively. CES selects $v_R$ to maximize $\delta_v$, while C selects $v_*$ to maximize $\Delta_v$. Several vertices can survive even when the label is certified.
+
+\textbf{Original} bounds $\Delta_v$ from the alignment $h_v$, squared step length $\|v-y\|^2$ and best edge score. When the first step strictly improves the fit, $h_v>0$ and neither new edge improves on the first, the upper bound is $\min\{h_v,D_{ab}-D_a^2/4\}$, with $D_a$ and $D_{ab}$ the squared distances to the anchor and first edge. \textbf{Half} further caps this at $h_v/2$. \textbf{Sides} uses both side constraints. \textbf{Scan} also uses endpoint distances and checks that every rival's gap exceeds its bound on remaining gain by more than $10^{-10}$.
+
+For 210,935 of 210,947 request--intent pairs with $v_R\ne v_*$, $\Delta_{v_*}>10^{-12}$. The other 12 were on ACID at Full. Average gain as a share of $\Delta_{v_*}$ rose from 94.10\% for the segment to 96.06\% after refitting at Full, and from 92.63\% to 95.07\% at Cap-10. The bound $\Delta_{v_R}\ge\sin^2\theta_{v_*}\Delta_{v_*}$ held to $10^{-10}$ for the angle of $v_*-y$ to $b-a$. Substituting the selected vertex's angle failed on 150,991 disagreements.
+
+\begin{displaytable}{Unique third vertices and certified agreement with completion (\%).}{tab:nested}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{One surviving vertex}&\multicolumn{4}{c}{Certified prediction}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-8}
+Dataset & Original & Half & Sides & Original & Half & Sides & Scan\\\midrule
+\multicolumn{8}{@{}l}{\emph{Full registration}}\\
+BANK & 0.02 & 1.75 & \textbf{54.64} & 84.03 & 94.68 & \textbf{99.38} & 96.49\\
+HWU & 0.00 & 0.70 & \textbf{57.30} & 70.72 & 90.15 & 98.61 & \textbf{99.35}\\
+SNIPS & 0.00 & 0.00 & \textbf{59.63} & 66.96 & 92.41 & \textbf{100.00} & \textbf{100.00}\\
+QIC & 0.00 & 0.03 & \textbf{55.49} & 22.90 & 65.22 & 99.13 & \textbf{100.00}\\
+Cure & 2.10 & 8.39 & \textbf{59.54} & 68.97 & 91.52 & 99.33 & \textbf{100.00}\\
+SOF & 2.34 & 8.21 & \textbf{54.65} & 64.11 & 88.71 & 97.98 & \textbf{99.60}\\
+MICCS & 0.00 & 0.15 & \textbf{53.74} & 18.68 & 65.98 & 98.25 & \textbf{99.97}\\
+ACID & 1.52 & 7.04 & \textbf{60.22} & 82.09 & 91.52 & \textbf{96.23} & 59.85\\
+\cmidrule{1-8}
+Average & 0.75 & 3.28 & \textbf{56.90} & 59.81 & 85.02 & \textbf{98.61} & 94.41\\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Cap-10 registration}}\\
+BANK & 1.37 & 11.91 & \textbf{61.69} & 83.93 & 94.68 & 99.71 & \textbf{100.00}\\
+HWU & 0.23 & 6.10 & \textbf{65.12} & 67.84 & 89.03 & 99.07 & \textbf{100.00}\\
+SNIPS & 0.00 & 1.34 & \textbf{67.92} & 71.88 & 94.64 & \textbf{100.00} & \textbf{100.00}\\
+QIC & 0.00 & 0.24 & \textbf{67.40} & 16.23 & 62.61 & 97.97 & \textbf{100.00}\\
+Cure & 2.82 & 13.51 & \textbf{64.64} & 57.81 & 87.72 & 99.11 & \textbf{99.78}\\
+SOF & 2.73 & 10.14 & \textbf{58.28} & 70.16 & 87.10 & 97.98 & \textbf{99.60}\\
+MICCS & 0.01 & 1.68 & \textbf{59.12} & 12.81 & 55.43 & 96.60 & \textbf{99.99}\\
+ACID & 2.27 & 12.31 & \textbf{63.64} & 80.74 & 93.23 & \textbf{99.09} & 95.64\\
+\cmidrule{1-8}
+Average & 1.18 & 7.15 & \textbf{63.48} & 57.67 & 83.05 & 98.69 & \textbf{99.38}\\
+\bottomrule\end{tabular*}
+\end{displaytable}
+\note{The first three columns cover pools with at least two candidates satisfying $h_v>10^{-10}$. For gain bounds $[\ell_v,u_v]$, a candidate survives when $u_v\ge\max_j\ell_j-10^{-10}$. The last four columns cover all decisions. Bold marks the highest rate in each group.}
+
+Every certified label matched C for the fixed pair and pool. It can still be wrong or differ from an unrestricted search.
+
+On ACID at Full, C changed one of 11,042 labels. Scan left 4,433 decisions unresolved. In 4,432 of them a numerical guard on a rival allowed the entire remaining squared distance as a possible gain. At Cap-10 the guard affected 479 of 481 unresolved cases. Sides certified more labels than Scan on ACID in both settings.
+
+Across both settings, Scan certified 45,490 decisions. Applying C to the remaining 5,036 recovered all C labels. On BANK through MICCS, this strategy had a lower median latency than direct completion in both settings and a lower 95th percentile only at Full. That comparison excluded ACID.
+\clearpage
+\topic{Wider triangle search and a fourth example}
+We relaxed the search constraints in two ways. With three examples, exhaustive completion (C) fixes the first two CES choices and optimizes the third. Anchored search (A) fixes only the nearest example and optimizes the remaining pair. Exact permits every triple. For ACID, a lower bound excluded intents unable to win. We checked the unrestricted labels against full enumeration on all Cap-10 requests and the first Full request.
+
+For the four-example comparison, each intent adds the unused example whose segment to its fitted MTR-CES point lies closest to the request. \textbf{B4} selects the best of the four triangular faces. \textbf{Line4} adjusts only the share of the fourth example, preserving the ratios of the first three. \textbf{H4} refits all four weights. If no unused example remains, all three methods retain the triangle score.
+
+\begin{displaytable}{Accuracy and macro recall (\%) for wider search and four-example fits.}{tab:wider}
+\fontsize{9pt}{11.5pt}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+&\multicolumn{4}{c}{Triangle search}&\multicolumn{3}{c}{Same fourth example}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-8}
+Dataset & MTR-CES & C & A & Exact & B4 & Line4 & H4\\\midrule
+\multicolumn{8}{@{}l}{\emph{Full registration}}\\
+BANK & 94.25\,/\,94.25 & 94.29\,/\,94.29 & 94.32\,/\,94.32 & \textbf{94.35}\,/\,\textbf{94.35} & 94.29\,/\,94.29 & \textbf{94.55}\,/\,\textbf{94.55} & 94.51\,/\,94.51\\
+HWU & 91.17\,/\,91.64 & 91.17\,/\,91.64 & 91.08\,/\,91.53 & \textbf{91.45}\,/\,\textbf{91.86} & 91.17\,/\,91.62 & \textbf{91.45}\,/\,\textbf{91.89} & \textbf{91.45}\,/\,\textbf{91.89}\\
+SNIPS & 95.98\,/\,95.98 & 95.98\,/\,95.98 & 96.88\,/\,96.88 & \textbf{97.32}\,/\,\textbf{97.32} & 95.98\,/\,95.98 & \textbf{98.21}\,/\,\textbf{98.21} & \textbf{98.21}\,/\,\textbf{98.21}\\
+QIC & 68.99\,/\,69.12 & 68.99\,/\,69.12 & 69.28\,/\,69.40 & \textbf{70.14}\,/\,\textbf{70.25} & 69.57\,/\,69.68 & \textbf{70.14}\,/\,\textbf{70.23} & \textbf{70.14}\,/\,\textbf{70.23}\\
+Cure & 90.63\,/\,85.45 & 90.63\,/\,85.45 & 90.63\,/\,85.45 & \textbf{90.85}\,/\,\textbf{85.86} & \textbf{90.40}\,/\,\textbf{84.95} & 89.73\,/\,84.10 & 89.73\,/\,84.10\\
+SOF & 79.44\,/\,77.77 & \textbf{79.84}\,/\,78.04 & \textbf{79.84}\,/\,78.04 & \textbf{79.84}\,/\,\textbf{78.05} & 79.84\,/\,78.05 & \textbf{80.65}\,/\,\textbf{78.43} & \textbf{80.65}\,/\,\textbf{78.43}\\
+MICCS & 78.23\,/\,\textbf{65.94} & 78.22\,/\,65.93 & 78.52\,/\,65.79 & \textbf{78.85}\,/\,65.92 & 78.44\,/\,65.82 & 79.49\,/\,\textbf{66.29} & \textbf{79.55}\,/\,\textbf{66.29}\\
+ACID & 94.08\,/\,\textbf{86.46} & 94.09\,/\,\textbf{86.46} & 94.13\,/\,86.32 & \textbf{94.15}\,/\,86.15 & 94.10\,/\,\textbf{86.41} & \textbf{94.17}\,/\,86.07 & \textbf{94.17}\,/\,86.07\\
+\cmidrule{1-8}
+Average & 86.59\,/\,83.32 & 86.65\,/\,83.36 & 86.83\,/\,83.47 & \textbf{87.12}\,/\,\textbf{83.72} & 86.72\,/\,83.35 & \textbf{87.30}\,/\,\textbf{83.72} & \textbf{87.30}\,/\,\textbf{83.72}\\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Cap-10 registration}}\\
+BANK & 89.77\,/\,89.77 & 89.77\,/\,89.77 & \textbf{89.81}\,/\,\textbf{89.81} & \textbf{89.81}\,/\,\textbf{89.81} & 89.74\,/\,89.74 & \textbf{89.87}\,/\,\textbf{89.87} & 89.84\,/\,89.84\\
+HWU & \textbf{85.13}\,/\,\textbf{85.30} & \textbf{85.13}\,/\,\textbf{85.30} & \textbf{85.13}\,/\,\textbf{85.30} & 85.04\,/\,85.21 & 85.04\,/\,85.21 & \textbf{85.59}\,/\,\textbf{86.15} & \textbf{85.59}\,/\,\textbf{86.15}\\
+SNIPS & \textbf{95.54}\,/\,\textbf{95.54} & \textbf{95.54}\,/\,\textbf{95.54} & \textbf{95.54}\,/\,\textbf{95.54} & \textbf{95.54}\,/\,\textbf{95.54} & 95.54\,/\,95.54 & \textbf{95.98}\,/\,\textbf{95.98} & \textbf{95.98}\,/\,\textbf{95.98}\\
+QIC & 61.16\,/\,61.39 & 61.16\,/\,61.39 & \textbf{61.45}\,/\,\textbf{61.67} & 61.16\,/\,61.34 & 61.16\,/\,61.34 & \textbf{63.77}\,/\,\textbf{64.00} & \textbf{63.77}\,/\,\textbf{64.00}\\
+Cure & 79.02\,/\,79.12 & 79.24\,/\,79.15 & 79.46\,/\,79.17 & \textbf{80.13}\,/\,\textbf{79.27} & 79.69\,/\,79.55 & \textbf{80.80}\,/\,\textbf{80.71} & \textbf{80.80}\,/\,\textbf{80.71}\\
+SOF & 80.24\,/\,77.92 & \textbf{80.65}\,/\,\textbf{78.20} & \textbf{80.65}\,/\,\textbf{78.20} & \textbf{80.65}\,/\,\textbf{78.20} & \textbf{80.65}\,/\,\textbf{78.20} & \textbf{80.65}\,/\,78.14 & \textbf{80.65}\,/\,78.14\\
+MICCS & 51.73\,/\,58.69 & 51.74\,/\,58.70 & 51.85\,/\,58.81 & \textbf{52.01}\,/\,\textbf{59.02} & 51.86\,/\,58.88 & \textbf{53.35}\,/\,59.90 & \textbf{53.35}\,/\,\textbf{60.06}\\
+ACID & 89.17\,/\,87.65 & 89.15\,/\,87.64 & 89.17\,/\,87.65 & \textbf{89.20}\,/\,\textbf{87.68} & 89.18\,/\,87.67 & \textbf{89.36}\,/\,87.76 & \textbf{89.36}\,/\,\textbf{87.77}\\
+\cmidrule{1-8}
+Average & 78.97\,/\,79.42 & 79.05\,/\,79.46 & 79.13\,/\,\textbf{79.52} & \textbf{79.19}\,/\,79.51 & 79.11\,/\,79.52 & \textbf{79.92}\,/\,80.31 & \textbf{79.92}\,/\,\textbf{80.33}\\
+\bottomrule\end{tabular*}
+\end{displaytable}
+\note{Each cell gives accuracy / macro recall. Bold marks the highest displayed value for each metric within the triangle search or fourth-example group. The methods share requests and registered examples.}
+
+\parttitle{Effects of relaxing the constraints}
+Exact and MTR-CES agreed on 50,082 of 50,526 labels. At Full, Exact corrected 149 errors and introduced 71. At Cap-10, it corrected 67 and introduced 32. Its mean accuracy advantage was 0.52 and 0.22 points, respectively. Optimizing only the third vertex accounted for 0.05 and 0.08 points. On ACID at Full, Exact gained eight correct decisions while macro recall fell by 0.31 points.
+
+In a separate Full timing comparison, Exact made three more correct predictions on BANK and four more on QIC over their full evaluation sets. For 128 timed requests per dataset, the ratios of Exact to MTR-CES at the 95th percentile (P95) of search latency were 38.4 and 67.6, respectively. Including encoding reduced the ratios to 2.15 and 1.36.
+
+B4 improved on MTR-CES by 0.13 accuracy points at Full and 0.14 at Cap-10. Allowing a fourth contribution in Line4 increased these gains to 0.70 and 0.95 points. H4 and Line4 differed on 96 predictions, yet their mean accuracies differed by less than 0.005 points in both settings.
+\clearpage
+\topic{Frank--Wolfe steps and search latency}
+FW3 makes at most two Frank--Wolfe steps from the nearest example. Each step selects a candidate by initial descent and then fits its weight by line search, rescaling all previous weights together. The refitted control $FT$ keeps the visited examples and projects jointly. FW4 takes one more step when possible. A revisit can leave fewer than four distinct examples. CES fits each candidate step before ranking the candidates.
+
+\begin{displaytable}{Classification with three or four examples and the cost of each search.}{tab:fw}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Dataset & Near3 & FW3 & $FT$ & MTR-CES & FW4\\\midrule
+\multicolumn{6}{@{}l}{\emph{Full registration}}\\
+BANK & 93.18\,/\,93.18 & 94.09\,/\,94.09 & 94.12\,/\,94.12 & 94.25\,/\,94.25 & \textbf{94.51}\,/\,\textbf{94.51}\\
+HWU & 89.50\,/\,89.99 & 90.71\,/\,91.18 & 90.61\,/\,91.10 & \textbf{91.17}\,/\,\textbf{91.64} & 90.99\,/\,91.46\\
+SNIPS & 95.54\,/\,95.54 & 97.32\,/\,97.32 & 97.32\,/\,97.32 & 95.98\,/\,95.98 & \textbf{98.66}\,/\,\textbf{98.66}\\
+QIC & 67.54\,/\,67.64 & 68.70\,/\,68.85 & 68.70\,/\,68.85 & 68.99\,/\,69.12 & \textbf{69.28}\,/\,\textbf{69.34}\\
+Cure & 87.50\,/\,84.53 & 90.40\,/\,85.08 & 90.40\,/\,85.08 & \textbf{90.63}\,/\,\textbf{85.45} & 89.96\,/\,84.07\\
+SOF & 79.84\,/\,\textbf{79.01} & 79.84\,/\,78.26 & \textbf{80.24}\,/\,78.54 & 79.44\,/\,77.77 & \textbf{80.24}\,/\,78.31\\
+MICCS & 74.51\,/\,63.96 & 77.36\,/\,65.98 & 77.25\,/\,65.90 & 78.23\,/\,65.94 & \textbf{79.05}\,/\,\textbf{66.55}\\
+ACID & 93.36\,/\,\textbf{86.62} & 94.00\,/\,86.52 & 93.97\,/\,86.45 & 94.08\,/\,86.46 & \textbf{94.13}\,/\,86.21\\
+\cmidrule{1-6}
+Average & 85.12\,/\,82.56 & 86.55\,/\,83.41 & 86.58\,/\,83.42 & 86.59\,/\,83.32 & \textbf{87.10}\,/\,\textbf{83.64}\\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Cap-10 registration}}\\
+BANK & 88.73\,/\,88.73 & 89.74\,/\,89.74 & 89.68\,/\,89.68 & 89.77\,/\,89.77 & \textbf{89.87}\,/\,\textbf{89.87}\\
+HWU & 83.64\,/\,84.10 & 84.94\,/\,85.11 & 84.94\,/\,85.11 & 85.13\,/\,85.30 & \textbf{85.59}\,/\,\textbf{86.15}\\
+SNIPS & 95.54\,/\,95.54 & 95.54\,/\,95.54 & 95.54\,/\,95.54 & 95.54\,/\,95.54 & \textbf{95.98}\,/\,\textbf{95.98}\\
+QIC & 58.26\,/\,58.39 & 60.87\,/\,61.00 & 60.87\,/\,61.00 & 61.16\,/\,61.39 & \textbf{63.19}\,/\,\textbf{63.43}\\
+Cure & 79.24\,/\,79.26 & 79.46\,/\,79.53 & 79.46\,/\,79.53 & 79.02\,/\,79.12 & \textbf{80.13}\,/\,\textbf{80.64}\\
+SOF & 81.05\,/\,\textbf{79.05} & 80.24\,/\,77.75 & 80.24\,/\,77.75 & 80.24\,/\,77.92 & \textbf{81.45}\,/\,78.81\\
+MICCS & 49.69\,/\,55.27 & 51.05\,/\,57.33 & 51.10\,/\,57.64 & 51.73\,/\,58.69 & \textbf{53.18}\,/\,\textbf{59.70}\\
+ACID & 88.35\,/\,87.04 & 89.02\,/\,87.44 & 89.00\,/\,87.54 & 89.17\,/\,87.65 & \textbf{89.34}\,/\,\textbf{87.75}\\
+\cmidrule{1-6}
+Average & 78.06\,/\,78.42 & 78.86\,/\,79.18 & 78.85\,/\,79.22 & 78.97\,/\,79.42 & \textbf{79.84}\,/\,\textbf{80.29}\\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Mean of matched dataset P95s (ms), BANK through MICCS}}\\
+Full search & 1.782 & 1.813 & \textbf{1.662} & 1.877 & 1.794\\
+Full end-to-end & 140.20 & 140.95 & \textbf{138.67} & 143.76 & 143.97\\
+Cap-10 search & \textbf{0.128} & 0.136 & 0.145 & 0.152 & 0.142\\
+Cap-10 end-to-end & 136.91 & \textbf{136.81} & 140.46 & 137.31 & 137.61\\
+\bottomrule\end{tabular*}
+\end{displaytable}
+\note{Classification cells give accuracy / macro recall (\%) across eight datasets. Bold marks the highest scores and lowest latencies. The four timing rows preserve the original seven-dataset means. The \texttt{matched8/} directory contains the matched ACID measurements and the eight-dataset timing means.}
+
+\parttitle{The additional Frank--Wolfe step}
+MTR-CES led FW3 by 0.04 accuracy points at Full and 0.11 at Cap-10. Refitting the Frank--Wolfe vertices left gaps of 0.02 and 0.12 points in favor of MTR-CES. FW4 led MTR-CES by 0.51 and 0.87 points. On ACID at Full, FW4 gained 0.05 accuracy points over MTR-CES while losing 0.25 in macro recall. On MICCS, MTR-CES led FW3 by 0.86 and 0.68 points but trailed FW4 by 0.82 and 1.45 points.
+
+\parttitle{Original seven-dataset timing comparison}
+Search starts from a cached vector. End-to-end timing includes tokenization and encoding. Both exclude registration. Each P95 is the 95th percentile of three-pass median times at 128 matched request positions. The paired intervals resample these positions 5,000 times within each dataset and setting.
+
+MTR-CES recorded a higher search P95 than $FT$ in 13 of 14 comparisons. Only Full BANK had an interval excluding zero ($+1.09$\,ms $[0.10,1.50]$). With encoding included, all paired intervals against FW3 and $FT$ included zero. These measurements offer no evidence of a speed advantage over Frank--Wolfe.
+\clearpage
+\topic{Variation across intents and registrations}
+For each evaluated intent, we compared the numbers of correct predictions on the same requests. A tie permits different errors. BANK, HWU, QIC, Cure and SOF denote BANKING77, HWU64, KUAKE-QIC, Curekart and SOFMattress, respectively.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{classrecall.pdf}
+\captionof{figure}{Recall of MTR-CES by intent relative to Near3 (N) and refitted Frank--Wolfe (F). Bars give the proportions of evaluated intents with higher, equal and lower recall. The average weights datasets equally.}\label{fig:recall}
+\end{minipage}
+\end{center}
+
+Relative to Near3, MTR-CES raised recall for an average of 38.2\% of intents at Full and 33.3\% at Cap-10. Recall declined for 17.6\% and 12.7\%, respectively. Against $FT$, 15.4\% and 14.9\% of intents had higher recall and 14.1\% and 9.2\% had lower recall. On MICCS, 13 of 17 intents gained over Near3 under each setting.
+
+For macro recall, the mean interaction between CES and nearest selection was 0.33 points $[-0.25,0.90]$ at Full and 0.92 $[0.24,1.58]$ at Cap-10. MICCS and QIC contributed most at Cap-10, with interactions of 3.86 $[2.45,5.46]$ and 3.30 $[0.64,6.12]$ points. The other six datasets averaged 0.03 points. Against Frank--Wolfe, the Cap-10 mean interaction was 0.28 points $[-0.08,0.66]$.
+
+\parttitle{Changing examples and encoders}
+Each dataset except ACID had five additional Cap-10 registrations. MTR-CES led Near3 in 30 of 35 accuracy comparisons, tied twice and trailed three times, all on SNIPS. At Cap-10, replacing BGE-base-en-v1.5 with all-mpnet-base-v2 preserved a positive accuracy interaction with nearest selection on BANK but reversed its sign on HWU.
+
+On MICCS, all six registrations shared the same 8,800 requests. MTR-CES led Near3 on all six, with a mean advantage of 1.90 points $[1.66,2.14]$. It preserved 49 to 100 more shared edge successes, while the difference on shared errors changed sign. Against $FT$, the mean accuracy difference was 0.25 points $[0.12,0.38]$ and the mean interaction was $-0.01$ $[-0.16,0.13]$.
+
+\parttitle{Adding examples to competing intents}
+On ACID, 121 intents gained examples from Cap-10 to Full and gained 573 correct decisions. The remaining 54 intents retained their examples. Of their 345 requests, MTR-CES initially classified 293 correctly. It lost 31 of these successes without correcting an error, a decline of 8.99 points as rivals gained examples.
+\end{document}
+

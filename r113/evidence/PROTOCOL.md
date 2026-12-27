@@ -1,0 +1,13 @@
+# Eight-dataset extension for Tables 6–8
+
+The eight-dataset comparison retains the seven original panels per setting below and adds the ACID registry with the original queries. Keep the fixed nearest anchor, projection, donor construction, Full pool sizes and the two registration settings. Use a within-dataset rate followed by an equal average over eight datasets. The seven-dataset checks below retain their historical meaning. See [selection/README.md](selection/README.md) for the additional replay. This extension is retrospective.
+
+# Matched Frank–Wolfe controls
+
+These analyses extend the earlier tables retrospectively. The original results and the request labels are already known. Neither the classifiers nor any held-out data are updated. This document records the analysis plan for the extension. It is not an external preregistration.
+
+* Use only the original six benchmark catalogs and MICCS in the archived order. Keep the encoder, nearest anchor, registration arrays and test queries. Report six-benchmark pooled accuracy and unweighted mean of catalog macro recalls separately from MICCS. Full and Cap-10 reuse requests. Do not pool across settings.
+* FT uses vertices actually visited by the original Frank–Wolfe search. Each predictor uses the same final projection on its own closed triangle, reducing to a segment or point if applicable. Check original FT predictions and original CES anchors. Keep all requests, including zero steps, revisits, and ties.
+* For the Full registries use the common nearest K examples per request and intent, K in {3,4,6,10,all}, capped by class size. Keep the original rules within each pool. Compare RT to FT, NT and Spread by correct counts. Retain both directions of paired changes and pointwise 95% stratified paired intervals over the fixed catalog and intent strata. The comparisons are exploratory and do not select K.
+* For reassignment, match all three selectors on the same 100 anchor-conditioned donor cycles per catalog and setting. Preserve complete supports and refit each receiving query. Repeat within the ordered first pair for R and F as separate conditional diagnostics. The latter uses selector-specific partitions. Retain the share of supports changed for the original winning intent, accuracies, mean macro recalls and both directions of changes. Compare losses in accuracy on matched donor cycles. Shuffle quantiles describe variation in donor assignment on the fixed requests only.
+* Report gains and losses whether or not they favor CES. Interpret common exposure to candidates, dependence on the assignment, and gains from using the triangle interior separately. No new training, encoder calls, registration draws or threshold selection.

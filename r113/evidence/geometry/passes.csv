@@ -1,0 +1,13 @@
+﻿panel,budget,bound,n,pass,both,only_summary,only_scan,neither,different
+MICCS,cap10,half,8800,4878,4878,0,3921,1,1
+MICCS,cap10,original,8800,1127,1127,0,7672,1,1
+MICCS,cap10,sharp,8800,8501,8501,0,298,1,1
+MICCS,full,half,8800,5806,5806,0,2991,3,2
+MICCS,full,original,8800,1644,1644,0,7153,3,2
+MICCS,full,sharp,8800,8646,8646,0,151,3,2
+Six,cap10,half,5421,4911,4911,0,508,2,2
+Six,cap10,original,5421,3965,3965,0,1454,2,2
+Six,cap10,sharp,5421,5386,5386,0,33,2,2
+Six,full,half,5421,4948,4848,100,457,16,2
+Six,full,original,5421,4046,3959,87,1346,29,2
+Six,full,sharp,5421,5376,5270,106,35,10,2

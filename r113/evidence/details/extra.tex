@@ -1,0 +1,108 @@
+\documentclass[3p]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,placeins}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\section*{MTR-CES. Expanded numerical results}
+\subsection*{Table 9. Classification scores behind the paired gains}
+The main article compares changes in accuracy and macro recall. Here the outcome for each fit appears separately. $N$ selects the three nearest examples, $F$ selects by Frank--Wolfe and $R$ uses complementary selection. For each method the same examples define the edge fit ($E$), sequential segment ($S$), their union ($H$) and joint projection ($T$).
+
+\medskip\noindent\begingroup\footnotesize\setlength{\tabcolsep}{0.90pt}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lc*{4}{rrrr}@{}}\toprule
+\multicolumn{18}{@{}l}{\emph{Scores by dataset and selection rule (\%)}}\\
+&&\multicolumn{8}{c}{Full registration}&\multicolumn{8}{c}{Cap-10 registration}\\
+\cmidrule(lr){3-10}\cmidrule(l){11-18}
+&&\multicolumn{4}{c}{Accuracy}&\multicolumn{4}{c}{Macro recall}&\multicolumn{4}{c}{Accuracy}&\multicolumn{4}{c}{Macro recall}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}\cmidrule(l){15-18}
+Dataset & Rule & $E$ & $S$ & $H$ & $T$ & $E$ & $S$ & $H$ & $T$ & $E$ & $S$ & $H$ & $T$ & $E$ & $S$ & $H$ & $T$\\\midrule
+BANK & $N$ & 93.21 & 93.05 & 93.12 & 93.18 & 93.21 & 93.05 & 93.12 & 93.18 & 88.77 & 88.67 & 88.73 & 88.73 & 88.77 & 88.67 & 88.73 & 88.73\\
+ & $F$ & 93.86 & 94.09 & 94.09 & 94.12 & 93.86 & 94.09 & 94.09 & 94.12 & 89.42 & 89.74 & 89.74 & 89.68 & 89.42 & 89.74 & 89.74 & 89.68\\
+ & $R$ & \textbf{94.03} & \textbf{94.29} & \textbf{94.29} & \textbf{94.25} & \textbf{94.03} & \textbf{94.29} & \textbf{94.29} & \textbf{94.25} & \textbf{89.48} & \textbf{89.77} & \textbf{89.77} & \textbf{89.77} & \textbf{89.48} & \textbf{89.77} & \textbf{89.77} & \textbf{89.77}\\
+\addlinespace[2.5pt]
+HWU & $N$ & 89.68 & 89.59 & 89.59 & 89.50 & 90.05 & 90.07 & 90.07 & 89.99 & 83.83 & 83.74 & 83.74 & 83.64 & 84.38 & 84.32 & 84.32 & 84.10\\
+ & $F$ & 90.52 & 90.71 & 90.71 & 90.61 & 90.92 & 91.18 & 91.18 & 91.10 & 84.01 & 84.94 & 84.94 & 84.94 & 84.27 & 85.11 & 85.11 & 85.11\\
+ & $R$ & \textbf{90.80} & \textbf{91.08} & \textbf{91.08} & \textbf{91.17} & \textbf{91.17} & \textbf{91.53} & \textbf{91.53} & \textbf{91.64} & \textbf{84.29} & \textbf{85.04} & \textbf{85.04} & \textbf{85.13} & \textbf{84.51} & \textbf{85.21} & \textbf{85.21} & \textbf{85.30}\\
+\addlinespace[2.5pt]
+SNIPS & $N$ & 95.98 & 95.54 & 95.54 & 95.54 & 95.98 & 95.54 & 95.54 & 95.54 & 93.75 & \textbf{95.54} & \textbf{95.54} & \textbf{95.54} & 93.75 & \textbf{95.54} & \textbf{95.54} & \textbf{95.54}\\
+ & $F$ & \textbf{96.43} & \textbf{97.32} & \textbf{97.32} & \textbf{97.32} & \textbf{96.43} & \textbf{97.32} & \textbf{97.32} & \textbf{97.32} & \textbf{94.20} & \textbf{95.54} & \textbf{95.54} & \textbf{95.54} & \textbf{94.20} & \textbf{95.54} & \textbf{95.54} & \textbf{95.54}\\
+ & $R$ & 95.09 & 96.43 & 96.43 & 95.98 & 95.09 & 96.43 & 96.43 & 95.98 & \textbf{94.20} & \textbf{95.54} & \textbf{95.54} & \textbf{95.54} & \textbf{94.20} & \textbf{95.54} & \textbf{95.54} & \textbf{95.54}\\
+\addlinespace[2.5pt]
+QIC & $N$ & 65.51 & 67.25 & 67.25 & 67.54 & 65.69 & 67.35 & 67.35 & 67.64 & 56.52 & 58.26 & 58.26 & 58.26 & 56.67 & 58.39 & 58.39 & 58.39\\
+ & $F$ & 66.96 & 68.70 & 68.70 & 68.70 & 67.13 & 68.85 & 68.85 & 68.85 & \textbf{57.10} & \textbf{60.87} & \textbf{60.87} & 60.87 & \textbf{57.32} & 61.00 & 61.00 & 61.00\\
+ & $R$ & \textbf{67.54} & \textbf{68.99} & \textbf{68.99} & \textbf{68.99} & \textbf{67.70} & \textbf{69.12} & \textbf{69.12} & \textbf{69.12} & 56.23 & \textbf{60.87} & \textbf{60.87} & \textbf{61.16} & 56.36 & \textbf{61.10} & \textbf{61.10} & \textbf{61.39}\\
+\addlinespace[2.5pt]
+Cure & $N$ & 88.17 & 86.83 & 87.05 & 87.50 & \textbf{86.57} & 83.67 & 84.08 & 84.53 & \textbf{78.35} & \textbf{79.46} & 79.24 & 79.24 & \textbf{78.57} & 79.28 & 79.26 & 79.26\\
+ & $F$ & 88.84 & 90.40 & 90.40 & 90.40 & 85.50 & 85.08 & 85.08 & 85.08 & 77.90 & \textbf{79.46} & \textbf{79.46} & \textbf{79.46} & 78.33 & \textbf{79.53} & \textbf{79.53} & \textbf{79.53}\\
+ & $R$ & \textbf{89.73} & \textbf{90.85} & \textbf{90.85} & \textbf{90.63} & 86.40 & \textbf{85.61} & \textbf{85.61} & \textbf{85.45} & 78.13 & \textbf{79.46} & \textbf{79.46} & 79.02 & 78.03 & 79.17 & 79.17 & 79.12\\
+\addlinespace[2.5pt]
+SOF & $N$ & 79.03 & \textbf{79.84} & \textbf{79.84} & 79.84 & 78.64 & \textbf{79.01} & \textbf{79.01} & \textbf{79.01} & 78.63 & \textbf{81.05} & \textbf{81.05} & \textbf{81.05} & 76.41 & \textbf{79.05} & \textbf{79.05} & \textbf{79.05}\\
+ & $F$ & 80.65 & \textbf{79.84} & \textbf{79.84} & \textbf{80.24} & 78.73 & 78.26 & 78.26 & 78.54 & \textbf{79.44} & 80.24 & 80.24 & 80.24 & \textbf{77.34} & 77.75 & 77.75 & 77.75\\
+ & $R$ & \textbf{81.05} & 79.44 & 79.44 & 79.44 & \textbf{78.96} & 77.77 & 77.77 & 77.77 & 79.03 & 80.24 & 80.24 & 80.24 & 76.85 & 77.92 & 77.92 & 77.92\\
+\addlinespace[2.5pt]
+MICCS & $N$ & 74.15 & 74.61 & 74.63 & 74.51 & 62.96 & 64.00 & 64.07 & 63.96 & 47.85 & 49.76 & 49.75 & 49.69 & \textbf{53.57} & 55.44 & 55.43 & 55.27\\
+ & $F$ & 75.41 & 77.36 & 77.36 & 77.25 & \textbf{63.47} & \textbf{65.98} & \textbf{65.98} & 65.90 & 48.06 & 51.05 & 51.05 & 51.10 & 52.56 & 57.33 & 57.33 & 57.64\\
+ & $R$ & \textbf{76.14} & \textbf{78.18} & \textbf{78.18} & \textbf{78.23} & 63.40 & 65.82 & 65.82 & \textbf{65.94} & \textbf{48.48} & \textbf{51.59} & \textbf{51.59} & \textbf{51.73} & 53.12 & \textbf{58.53} & \textbf{58.53} & \textbf{58.69}\\
+\addlinespace[2.5pt]
+ACID & $N$ & 93.39 & 93.39 & 93.38 & 93.36 & \textbf{86.64} & \textbf{86.61} & \textbf{86.60} & \textbf{86.62} & 87.83 & 88.36 & 88.35 & 88.35 & 86.49 & 86.98 & 86.98 & 87.04\\
+ & $F$ & 93.84 & 94.00 & 94.00 & 93.97 & 86.37 & 86.52 & 86.52 & 86.45 & 88.15 & 89.02 & 89.01 & 89.00 & 86.50 & 87.44 & 87.43 & 87.54\\
+ & $R$ & \textbf{93.91} & \textbf{94.10} & \textbf{94.10} & \textbf{94.08} & 86.51 & 86.46 & 86.46 & 86.46 & \textbf{88.29} & \textbf{89.17} & \textbf{89.17} & \textbf{89.17} & \textbf{86.72} & \textbf{87.65} & \textbf{87.65} & \textbf{87.65}\\
+\midrule
+\textbf{Average} & $N$ & 84.89 & 85.01 & 85.05 & 85.12 & 82.47 & 82.41 & 82.48 & 82.56 & 76.94 & 78.10 & 78.08 & 78.06 & 77.33 & 78.46 & 78.46 & 78.42\\
+ & $F$ & 85.81 & 86.55 & 86.55 & 86.58 & 82.80 & \textbf{83.41} & \textbf{83.41} & \textbf{83.42} & \textbf{77.28} & 78.86 & 78.86 & 78.85 & \textbf{77.49} & 79.18 & 79.18 & 79.22\\
+ & $R$ & \textbf{86.04} & \textbf{86.67} & \textbf{86.67} & \textbf{86.59} & \textbf{82.91} & 83.38 & 83.38 & 83.32 & 77.27 & \textbf{78.96} & \textbf{78.96} & \textbf{78.97} & 77.41 & \textbf{79.36} & \textbf{79.36} & \textbf{79.42}\\
+\bottomrule\end{tabular*}
+
+\endgroup
+
+\medskip\noindent Bold marks the best score among the three selectors for each fit and dataset before rounding. Each average gives the eight datasets equal weight. For unrounded scores, gains and intervals see \texttt{fits/table9.csv}.
+\clearpage
+\section*{Additional diagnostics on MICCS}
+These figures describe the logistics dataset alone. The article gives the cross-dataset comparisons in Figures 3 and 5.
+\subsection*{Margins among shared successes at Cap-10}
+\noindent\includegraphics[width=.98\linewidth]{margins.pdf}
+
+\noindent The 4,065 requests correctly classified by both edge rules are ordered by the smaller starting margin. Only 206 became errors under exactly one rule. The largest signed term in the margin difference identifies the leading contribution toward the rule that stayed correct. The reference gain led in 112 of 147 cases preserved only by CES.
+\subsection*{Changing the registered examples at Cap-10}
+\includegraphics[width=.90\linewidth]{selection.pdf}
+
+\noindent Draw 0 uses the original examples. Draws 1--5 change only registration. The contrasts use the same 8,800 requests, with paired intervals. These are dependent comparisons.
+\clearpage
+\section*{Archived checks of the one-probe and screening bounds}
+These two historical summaries predate the ACID extension. In these tables Six combines BANK through SOF. The tested pools differ from those in the article's eight-dataset analysis.
+Of 957,478 pools, 775,050 had no better edge, 775,047 also had an interior first projection, 774,593 additionally had both optimal gains above $10^{-10}$ and 772,370 of these had at least two improving directions. For each eligible pool we supplied $k=\min_{i:\,h_i>0}\kappa_i$ retrospectively and evaluated the one-probe expectations exactly (Table~\ref{tab:ap-probes}). Both guarantees held in every pool. The retrospective winner test used $M>(1-k)\Delta_*+10^{-10}$ with $k=1$ for no improving direction. This retrospective test passed 27,047 decisions. All seven disagreements with C lay outside those passes.
+
+\begin{table}[!htbp]\centering\small
+\caption{Mean fraction of the optimal gain retained with one probe (\%). The first two percentages are the deterministic and randomized guarantees. We report exact expectations for both randomized rules and observed retention for CES.}\label{tab:ap-probes}
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Study & Setting & Pools & $k$ & $t_1$ & Uniform & CES & Weighted\\\midrule
+Six & Full &245,363&68.95&69.57&21.54&99.84&99.66\\
+& Cap-10 &268,962&81.89&84.72&45.70&99.81&99.33\\
+MICCS & Full &126,032&84.59&84.99&34.01&99.93&99.91\\
+& Cap-10 &132,013&90.37&91.60&52.39&99.94&99.83\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Screening without an angle floor}
+Table~\ref{tab:ap-screen} counts surviving candidates in the pools of the original seven-dataset study. With tolerance $\varepsilon=10^{-10}$, nine improving-edge cases with $m_v$ or $D_{ab}-B_v$ at most $\varepsilon$ used $[D_{ab}-B_v,D_{ab}]$. For $h_v>0$ and $B_v=D_{ab}$ we kept the original bound in 326 cases where any of $A,C_0,D_a-D_{ab},h_v,L_v-2h_v,\rho-h_v/C_0$ was at most $\varepsilon$, checking denominators first. Every interval covered its gain to tolerance. Original excluded 10,813,285 of 10,813,561 nonpositive directions, 239,324 of 372,408 improving-edge candidates and 14,654,800 of 43,645,066 others. Original, Half and Sides excluded the fitted index from the remaining maximum and used zero as the cost lower bound for classes with fewer than three records.
+
+\begin{table}[!htbp]\centering\small
+\caption{Third-vertex screening over 954,478 eligible pools. Top, exclusions and fraction of pools with one survivor. Bottom, CES matches among unique survivors that improve the edge cost.}\label{tab:ap-screen}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Bound & Excluded & Remaining & Mean remaining & One survivor (\%)\\\midrule
+Original &25,707,409&29,123,626&30.51&0.45\\
+Half &41,286,058&13,544,977&14.19&4.53\\
+Sides &52,889,342&1,941,693&2.03&58.18\\\midrule
+Study & Setting & Improving survivors & CES matches & Match (\%)\\\midrule
+Six & Full & 49,753 & 46,184 & 92.83\\
+ & Cap-10 & 44,466 & 42,394 & 95.34\\
+MICCS & Full & 15,306 & 14,621 & 95.52\\
+ & Cap-10 & 14,086 & 13,756 & 97.66\\\bottomrule
+\end{tabular}
+\end{table}
+
+All 6,656 singleton mismatches arose when $B_v<D_{ab}$, accounting for 15.36\% of the 43,329 index errors. With multiple survivors CES matched C in 362,506 of 399,179 pools. All 3,000 ineligible pools matched. For an exploratory check, the constraint $x\le\rho-h_v/A$ gives $|x|\ge b_0=\max(0,h_v/A-\rho)$. Under the same guards, raising $\ell_v$ to at least $h_v^2/(L_v-b_0^2)$ for denominators above $\varepsilon$ raised the maximum lower endpoint in 37,643 pools by more than $\varepsilon$. It left 1,941,309 candidates and increased the singleton count by 232. This check left the reported predictions unchanged.
+
+On 43,647,435 positive candidates with unchanged edge cost, including ineligible pools, the sums of 14 panel medians were 39.67, 125.85 and 216.36 ms for Original, Half and Sides, respectively. The single-thread timings cover reading summaries and accumulating bounds in three rotated orders after warm-up.
+\FloatBarrier
+
+\end{document}

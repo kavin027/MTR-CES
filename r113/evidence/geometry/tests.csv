@@ -1,0 +1,5 @@
+﻿study,budget,n,scan_pass,scan_fail,C_diff,passed_C_diff,passed_Exact_diff,failed_Exact_diff,passed_Exact_net,failed_Exact_net,retrospective_pass,adjacent_switches,multiple_switches,returned_to_R1
+Six,full,5421,5305,116,2,0,28,1,14,1,5408,32,2,1
+Six,cap10,5421,5419,2,2,0,21,2,4,2,5404,23,0,0
+MICCS,full,8800,8797,3,2,0,208,2,56,-1,8738,225,9,6
+MICCS,cap10,8800,8799,1,1,0,109,1,24,1,8690,114,2,2

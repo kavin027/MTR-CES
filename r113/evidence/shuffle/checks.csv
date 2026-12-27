@@ -1,0 +1,15 @@
+task,budget,n,cells,one,two,incomplete,repeat,input_check,donor_check,prediction_check,max_replay_error
+BANKING77,full,3080,237160,2,5,5,2,match,match,match,0.0
+BANKING77,cap10,3080,237160,1,256,159,98,match,match,match,0.0
+Curekart,full,448,12544,0,75,41,34,match,match,match,0.0
+Curekart,cap10,448,12544,0,77,43,34,match,match,match,0.0
+HWU64,full,1076,68864,0,1,1,0,match,match,match,0.0
+HWU64,cap10,1076,68864,0,20,15,5,match,match,match,0.0
+QIC,full,345,3795,0,0,0,0,match,match,match,0.0
+QIC,cap10,345,3795,0,0,0,0,match,match,match,0.0
+SNIPS,full,224,1568,0,0,0,0,match,match,match,0.0
+SNIPS,cap10,224,1568,0,0,0,0,match,match,match,0.0
+SOFMattress,full,248,5208,0,7,6,1,match,match,match,0.0
+SOFMattress,cap10,248,5208,0,6,5,1,match,match,match,0.0
+MICCS,full,8800,149600,0,0,0,0,match,match,match,0.0
+MICCS,cap10,8800,149600,0,0,0,0,match,match,match,0.0
