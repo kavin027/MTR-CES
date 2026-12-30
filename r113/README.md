@@ -1,6 +1,6 @@
 # MTR-CES · numerical evidence for r113
 
-This directory supports *Multi-triangle representation with complementary example selection for training-free intent classification* by Lei Zhang. [Version 2.0.0](https://github.com/kavin027/RTIC-R1/releases/tag/v2.0.0) pins the classifier, numerical inputs and verification scripts.
+This directory supports *Multi-triangle representation with complementary example selection for training-free intent classification* by Lei Zhang. [Version 2.0.0](https://github.com/kavin027/MTR-CES/releases/tag/v2.0.0) pins the classifier, numerical inputs and verification scripts.
 
 ## From the repository root
 
@@ -18,9 +18,9 @@ Keep assertions enabled. The last line on success is **PASS MTR-CES v2.0.0: S1 e
 | [Tables](tables/) | The 19 numeric fragments from Tables 5–12. The checker compares computed results with the supplied fragments without overwriting them. |
 | [Checksums](SHA256SUMS.txt) | Individual SHA-256 hashes for all 429 files above in evidence and tables. |
 
-## Checking the journal supplement
+## Checking the public r113 supplement
 
-Download [Supplementary-S1.zip](https://github.com/kavin027/RTIC-R1/releases/download/v2.0.0/Supplementary-S1.zip). The journal supplement and the release asset have the same SHA-256.
+Download [Supplementary-S1.zip](https://github.com/kavin027/MTR-CES/releases/download/v2.0.0/Supplementary-S1.zip). This archive is the public r113 snapshot. Its SHA-256 is shown below.
 
     3d4319f30bab37509c2af4d3003bbe415405f16c52eabc037b3a4bdbccdcee6f
 
@@ -28,7 +28,7 @@ To check the separate ZIP against the tagged files and rerun all numerical tests
 
     python -B r113/verify_release.py --s1 /path/to/Supplementary-S1.zip
 
-If you have only the supplement, extract it into a new directory, enter `evidence/` and run `python -B verify.py`. To compare with the journal's extracted LaTeX source, run `python -B article.py PATH_TO_EXTRACTED_SOURCE --check` there. The source directory must contain the 19 table fragments. The repository already includes these fragments.
+If you have only the supplement, extract it into a new directory, enter `evidence/` and run `python -B verify.py`. To compare with the r113 LaTeX source, run `python -B article.py PATH_TO_EXTRACTED_SOURCE --check` there. The source directory must contain the 19 table fragments. The repository already includes these fragments.
 
 ## Interpretation
 

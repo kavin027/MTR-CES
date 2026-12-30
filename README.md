@@ -2,17 +2,17 @@
 
 **Multi-triangle representation with complementary example selection for training-free intent classification**
 
-Lei Zhang · [v2.0.0](https://github.com/kavin027/RTIC-R1/releases/tag/v2.0.0) · [r113 numerical evidence](r113/) · [Supplementary material S1](https://github.com/kavin027/RTIC-R1/releases/download/v2.0.0/Supplementary-S1.zip)
+Lei Zhang · [v2.0.0](https://github.com/kavin027/MTR-CES/releases/tag/v2.0.0) · [r113 numerical evidence](r113/) · [Supplementary material S1](https://github.com/kavin027/MTR-CES/releases/download/v2.0.0/Supplementary-S1.zip)
 
 With a frozen sentence encoder, an intent can have many possible triangles. For each request the classifier selects two examples that complement the nearest one and jointly fits all three weights. The experiments examine when a closer fit changes the final label, including cases where a competing intent gains more than the annotated intent.
 
-## Reproduce the paper
+## Reproduce the eight-catalog results (r113)
 
-Download the [versioned source ZIP](https://github.com/kavin027/RTIC-R1/archive/refs/tags/v2.0.0.zip) or clone the tag. Use a clean Python 3.13 environment. After extracting a ZIP, start at the installation command in its root directory.
+Download the [versioned source ZIP](https://github.com/kavin027/MTR-CES/archive/refs/tags/v2.0.0.zip) or clone the tag. Use a clean Python 3.13 environment. After extracting a ZIP, start at the installation command in its root directory.
 
 ```sh
-git clone --depth 1 --branch v2.0.0 https://github.com/kavin027/RTIC-R1.git
-cd RTIC-R1
+git clone --depth 1 --branch v2.0.0 https://github.com/kavin027/MTR-CES.git
+cd MTR-CES
 python -m pip install -r requirements.txt
 python -B example.py
 python -B -m unittest discover -s tests -v
@@ -20,6 +20,8 @@ python -B r113/verify_release.py
 ```
 
 The reference environment uses NumPy 2.2.1. Keep Python assertions enabled. These commands need no model weights, training or access to private corpora.
+
+The v2.0.0 tag preserves the original release commit. The public supplement covers r113. Later independent evaluations are outside this snapshot.
 
 The [r113 guide](r113/README.md) explains how to verify all 410 files in S1 and check the 19 numerical fragments in Tables 5–12. The [evidence map](r113/evidence/README.md) covers all eight datasets. The top-level `evidence/` contains earlier results. Use `r113/evidence/` for this article. The classifier itself has not changed since v1.5.0.
 
